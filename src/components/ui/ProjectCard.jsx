@@ -2,6 +2,14 @@ import React from 'react';
 import { ExternalLink, CheckCircle2, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 import { GithubIcon } from '../common/Icons';
 
+function getDemoHostname(url) {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return 'Live demo';
+  }
+}
+
 export default function ProjectCard({
   project,
   currentImgIndex = 0,
@@ -11,6 +19,13 @@ export default function ProjectCard({
   onExpandModal,
 }) {
   const currentImage = project.images[currentImgIndex];
+  const demoHostname = getDemoHostname(project.liveDemoUrl);
+  const openScreenshot = (event) => {
+    onExpandModal(
+      { url: currentImage.url, caption: `${project.title} — ${currentImage.caption}` },
+      event.currentTarget
+    );
+  };
 
   return (
     <div className="rounded-2xl bg-[#11151c] border border-[#202833] hover:border-white/[0.18] p-4 sm:p-6 lg:p-7 shadow-xl relative overflow-hidden transition-all duration-200">
@@ -32,13 +47,13 @@ export default function ProjectCard({
                 <span className="w-2 h-2 rounded-full bg-yellow-500/80 inline-block" />
                 <span className="w-2 h-2 rounded-full bg-green-500/80 inline-block" />
                 <span className="ml-1 text-[10px] sm:text-[11px] font-mono text-slate-400 truncate max-w-[130px] sm:max-w-[180px]">
-                  {project.title.toLowerCase()}.onrender.com
+                  {demoHostname}
                 </span>
               </div>
 
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <button
-                  onClick={() => onExpandModal(currentImage.url)}
+                  onClick={openScreenshot}
                   className="p-0.5 rounded text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
                   title="Expand screenshot"
                   aria-label="Expand screenshot"
@@ -53,21 +68,25 @@ export default function ProjectCard({
             </div>
 
             {/* Main Screenshot Container: Exact 16:9 Aspect Ratio */}
-            <div
-              className="relative aspect-[16/9] max-h-[220px] sm:max-h-none bg-[#070a0f] overflow-hidden flex items-center justify-center cursor-pointer"
-              onClick={() => onExpandModal(currentImage.url)}
-            >
-              <img
-                key={currentImage.url}
-                src={currentImage.url}
-                alt={`${project.title} - ${currentImage.caption}`}
-                className="w-full h-full object-cover object-top transition-transform duration-300 group-hover/preview:scale-[1.02]"
-              />
+            <div className="relative aspect-[16/9] max-h-[220px] sm:max-h-none bg-[#070a0f] overflow-hidden flex items-center justify-center">
+              <button
+                type="button"
+                onClick={openScreenshot}
+                aria-label={`Expand ${project.title} screenshot: ${currentImage.caption}`}
+                className="block w-full h-full cursor-pointer focus-visible:-outline-offset-2"
+              >
+                <img
+                  key={currentImage.url}
+                  src={currentImage.url}
+                  alt={`${project.title} - ${currentImage.caption}`}
+                  className="w-full h-full object-cover object-top transition-transform duration-300 group-hover/preview:scale-[1.02]"
+                />
+              </button>
 
               {/* Carousel Navigation Arrows */}
               <button
-                onClick={(e) => { e.stopPropagation(); onPrevImage(); }}
-                className="absolute left-1.5 sm:left-2 top-1/2 -translate-y-1/2 p-1 sm:p-1.5 rounded-full bg-black/75 backdrop-blur-md text-white border border-white/[0.15] opacity-90 sm:opacity-0 group-hover/preview:opacity-100 transition-all hover:bg-terracotta-500 cursor-pointer"
+                onClick={onPrevImage}
+                className="absolute left-1.5 sm:left-2 top-1/2 -translate-y-1/2 p-1 sm:p-1.5 rounded-full bg-black/75 backdrop-blur-md text-white border border-white/[0.15] opacity-90 sm:opacity-0 group-hover/preview:opacity-100 focus-visible:opacity-100 transition-all hover:bg-terracotta-500 hover:text-[#0B1018] cursor-pointer"
                 aria-label="Previous screenshot"
                 type="button"
               >
@@ -75,8 +94,8 @@ export default function ProjectCard({
               </button>
 
               <button
-                onClick={(e) => { e.stopPropagation(); onNextImage(); }}
-                className="absolute right-1.5 sm:right-2 top-1/2 -translate-y-1/2 p-1 sm:p-1.5 rounded-full bg-black/75 backdrop-blur-md text-white border border-white/[0.15] opacity-90 sm:opacity-0 group-hover/preview:opacity-100 transition-all hover:bg-terracotta-500 cursor-pointer"
+                onClick={onNextImage}
+                className="absolute right-1.5 sm:right-2 top-1/2 -translate-y-1/2 p-1 sm:p-1.5 rounded-full bg-black/75 backdrop-blur-md text-white border border-white/[0.15] opacity-90 sm:opacity-0 group-hover/preview:opacity-100 focus-visible:opacity-100 transition-all hover:bg-terracotta-500 hover:text-[#0B1018] cursor-pointer"
                 aria-label="Next screenshot"
                 type="button"
               >
@@ -84,7 +103,7 @@ export default function ProjectCard({
               </button>
 
               {/* Bottom Caption Pill */}
-              <div className="absolute bottom-1 inset-x-1 sm:bottom-1.5 sm:inset-x-1.5 px-2 py-0.5 rounded bg-black/85 backdrop-blur-md border border-white/[0.08] text-[9.5px] sm:text-[10px] font-mono text-slate-300 text-center truncate">
+              <div className="pointer-events-none absolute bottom-1 inset-x-1 sm:bottom-1.5 sm:inset-x-1.5 px-2 py-0.5 rounded bg-black/85 backdrop-blur-md border border-white/[0.08] text-[9.5px] sm:text-[10px] font-mono text-slate-300 text-center truncate">
                 {currentImage.caption}
               </div>
             </div>
@@ -118,7 +137,7 @@ export default function ProjectCard({
           <div>
             {/* Category & Index Meta Header */}
             <div className="flex items-center justify-between gap-2 mb-1">
-              <div className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5 min-w-0">
                 <span className="text-[9.5px] sm:text-[11px] font-mono text-terracotta-400 font-semibold px-2 py-0.5 rounded bg-terracotta-500/10 border border-terracotta-500/20">
                   {project.badge}
                 </span>
@@ -202,7 +221,7 @@ export default function ProjectCard({
               href={project.liveDemoUrl}
               target="_blank"
               rel="noreferrer"
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-mono font-semibold text-white rounded-lg bg-terracotta-500 hover:bg-terracotta-600 btn-interactive shadow-sm hover:shadow-[0_0_15px_rgba(240,83,53,0.35)] text-center"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-mono font-semibold text-[#0B1018] rounded-lg bg-terracotta-500 hover:bg-terracotta-600 btn-interactive shadow-sm hover:shadow-[0_0_15px_rgba(240,83,53,0.35)] text-center"
             >
               <span>Live Demo</span>
               <ExternalLink className="w-3.5 h-3.5" />

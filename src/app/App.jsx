@@ -15,7 +15,7 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(true);
 
   return (
-    <div className="min-h-screen bg-[#080c12] text-slate-100 flex flex-col selection:bg-terracotta-500 selection:text-white relative">
+    <div className="min-h-screen bg-[#080c12] text-slate-100 flex flex-col selection:bg-terracotta-500 selection:text-[#0B1018] relative">
       {/* Custom Orange Dot Cursor for Desktop Pointer Devices */}
       <CustomCursor />
 

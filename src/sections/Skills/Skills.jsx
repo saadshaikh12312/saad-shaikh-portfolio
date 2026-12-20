@@ -33,7 +33,7 @@ export default function Skills() {
               onClick={() => setActiveFilter('all')}
               className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono whitespace-nowrap transition-all duration-180 cursor-pointer ${
                 activeFilter === 'all'
-                  ? 'bg-terracotta-500 text-white font-semibold shadow-sm'
+                  ? 'bg-terracotta-500 text-[#0B1018] font-semibold shadow-sm'
                   : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
               }`}
               type="button"
@@ -46,7 +46,7 @@ export default function Skills() {
                 onClick={() => setActiveFilter(cat.category)}
                 className={`px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono whitespace-nowrap transition-all duration-180 cursor-pointer ${
                   activeFilter === cat.category
-                    ? 'bg-terracotta-500 text-white font-semibold shadow-sm'
+                    ? 'bg-terracotta-500 text-[#0B1018] font-semibold shadow-sm'
                     : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
                 }`}
                 type="button"

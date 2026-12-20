@@ -60,8 +60,9 @@ saad-shaikh-portfolio/
 │   │   │   ├── BackToTop.jsx                # Smooth scroll-to-top action button
 │   │   │   └── Icons.jsx                    # Custom SVG icons (GitHub, LinkedIn, LeetCode)
 │   │   │
-│   │   ├── ui/                              # Repeatable data-driven cards
+│   │   ├── ui/                              # Repeatable data-driven cards and dialogs
 │   │   │   ├── ProjectCard.jsx              # 16:9 carousel preview, modal trigger, & tech badges
+│   │   │   ├── ProjectScreenshotDialog.jsx  # Accessible native modal for project screenshots
 │   │   │   ├── SkillCard.jsx                # Categorized skill badges & category counters
 │   │   │   ├── ExperienceCard.jsx           # Work experience timeline card with focus tags
 │   │   │   └── EducationCard.jsx            # Academic credentials card with CGPA/percentage pills
@@ -127,7 +128,7 @@ saad-shaikh-portfolio/
 | Layer | Technology | Version | Purpose |
 | :--- | :--- | :--- | :--- |
 | **Framework** | [React](https://react.dev/) | `^18.3.1` | Component-driven UI architecture and declarative state |
-| **Build Tool** | [Vite](https://vitejs.dev/) | `^5.4.3` | Fast ESM development server & optimized Rollup production builds |
+| **Build Tool** | [Vite](https://vitejs.dev/) | `^6.4.6` | Fast ESM development server & optimized Rollup production builds |
 | **Styling** | [Tailwind CSS](https://tailwindcss.com/) | `^3.4.11` | Utility-first CSS framework with customized design tokens |
 | **Post-Processing** | [PostCSS](https://postcss.org/) & [Autoprefixer](https://github.com/postcss/autoprefixer) | `^8.4.47` / `^10.4.20` | CSS transformation and cross-browser vendor prefixing |
 | **Icons** | [Lucide React](https://lucide.dev/) | `^1.16.0` | Minimalist SVG icons for UI actions, tech tags, and controls |
@@ -174,7 +175,7 @@ A reference template is provided in [.env.example](file:///.env.example).
 ## 💻 Local Development & Build Commands
 
 ### Prerequisites
-- **Node.js**: `v18.0.0` or higher
+- **Node.js**: `v20.9.0` or higher (Node 22 or 24 recommended)
 - **npm**: `v9.0.0` or higher
 
 ### 1. Clone & Install
@@ -236,7 +237,7 @@ Configure GitHub Actions with standard Vite static output targeting the `dist` d
 - **Open Graph & Twitter Cards:** Comprehensive 1200×630 branded preview metadata (`og-image.png`).
 - **Favicon Ecosystem:** Clean, borderless circular photo favicon with transparent alpha canvas, sized at standard Google Search multiples (192×192, 96×96, 48×48) and Apple Touch (180×180).
 - **Robots Directives:** Explicit allowances for `Googlebot`, `Googlebot-Image`, and `Googlebot-Favicon` in `public/robots.txt`.
-- **Accessibility:** `prefers-reduced-motion` detection in custom hooks, keyboard-accessible navigation with Escape dismissal, and semantic HTML throughout.
+- **Accessibility:** `prefers-reduced-motion` detection in custom hooks, keyboard-accessible navigation and screenshot dialogs with Escape dismissal, focus restoration, and semantic HTML throughout.
 
 ---
 

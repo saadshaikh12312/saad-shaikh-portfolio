@@ -63,7 +63,7 @@ export default function Hero() {
               <a
                 href="#projects"
                 onClick={(e) => handleScrollClick(e, 'projects')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs sm:text-sm font-mono font-semibold btn-interactive shadow-sm hover:shadow-[0_0_15px_rgba(240,83,53,0.35)]"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-[#0B1018] text-xs sm:text-sm font-mono font-semibold btn-interactive shadow-sm hover:shadow-[0_0_15px_rgba(240,83,53,0.35)]"
               >
                 <span>View My Work</span>
                 <ArrowRight className="w-4 h-4" />

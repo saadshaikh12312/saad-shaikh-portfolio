@@ -150,7 +150,7 @@ export default function Contact() {
             <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5 pt-0.5">
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-mono font-semibold btn-interactive shadow-sm hover:shadow-[0_0_15px_rgba(240,83,53,0.35)]"
+                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-[#0B1018] text-xs font-mono font-semibold btn-interactive shadow-sm hover:shadow-[0_0_15px_rgba(240,83,53,0.35)]"
               >
                 <Mail className="w-3.5 h-3.5" />
                 <span className="truncate">Email</span>
@@ -265,7 +265,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={isSubmitting || cooldown}
-                    className="w-full py-2.5 sm:py-3 px-5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 disabled:opacity-50 text-white text-xs font-mono font-bold tracking-wider uppercase btn-interactive shadow-md hover:shadow-[0_0_18px_rgba(240,83,53,0.35)] flex items-center justify-center gap-2 group cursor-pointer"
+                    className="w-full py-2.5 sm:py-3 px-5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 disabled:opacity-50 text-[#0B1018] text-xs font-mono font-bold tracking-wider uppercase btn-interactive shadow-md hover:shadow-[0_0_18px_rgba(240,83,53,0.35)] flex items-center justify-center gap-2 group cursor-pointer"
                   >
                     {isSubmitting ? (
                       <span>SENDING MESSAGE...</span>

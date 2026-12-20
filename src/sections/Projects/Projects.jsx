@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { projectsData } from '../../data/projects';
-import { X } from 'lucide-react';
+import ProjectScreenshotDialog from '../../components/ui/ProjectScreenshotDialog';
 import Container from '../../components/layout/Container';
 import SectionWrapper from '../../components/layout/SectionWrapper';
 import SectionHeading from '../../components/common/SectionHeading';
@@ -56,7 +56,7 @@ export default function Projects() {
               onPrevImage={() => prevImage(project.id, project.images.length)}
               onNextImage={() => nextImage(project.id, project.images.length)}
               onSetImage={(idx) => setImage(project.id, idx)}
-              onExpandModal={(url) => setSelectedImageModal(url)}
+              onExpandModal={(image, trigger) => setSelectedImageModal({ image, trigger })}
             />
           ))}
         </div>
@@ -65,22 +65,11 @@ export default function Projects() {
 
       {/* Fullscreen Lightbox Modal */}
       {selectedImageModal && (
-        <div 
-          onClick={() => setSelectedImageModal(null)}
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-8 cursor-zoom-out"
-        >
-          <div className="relative max-w-5xl max-h-[90vh] overflow-hidden rounded-xl border border-white/[0.15] bg-[#0d1117]" onClick={e => e.stopPropagation()}>
-            <button
-              onClick={() => setSelectedImageModal(null)}
-              className="absolute top-2.5 right-2.5 z-10 p-1.5 rounded-full bg-black/80 text-white border border-white/[0.2] hover:bg-terracotta-500 transition-colors cursor-pointer"
-              aria-label="Close modal"
-              type="button"
-            >
-              <X className="w-4 h-4" />
-            </button>
-            <img src={selectedImageModal} alt="Screenshot Full View" className="w-full h-full object-contain max-h-[85vh]" />
-          </div>
-        </div>
+        <ProjectScreenshotDialog
+          image={selectedImageModal.image}
+          trigger={selectedImageModal.trigger}
+          onClose={() => setSelectedImageModal(null)}
+        />
       )}
 
     </SectionWrapper>
