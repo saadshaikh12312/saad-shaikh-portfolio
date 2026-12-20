@@ -4,7 +4,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 const interactiveSelector = [
   'a', 'button', 'input', 'textarea', 'select', 'label', 'summary',
   '[contenteditable]', '[role="button"]', '[role="link"]', '[tabindex]',
-  '.cursor-pointer', '.btn-interactive', '.btn-gradient-border', 'dialog',
+  '.cursor-pointer', '.btn-interactive', '.btn-outline', 'dialog',
 ].join(', ');
 
 // Keep the system cursor visible; the ring is only a decorative enhancement.

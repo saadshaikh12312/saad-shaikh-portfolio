@@ -28,20 +28,17 @@ export default function ProjectCard({
   };
 
   return (
-    <div className="rounded-2xl bg-[#11151c] border border-[#202833] hover:border-white/[0.18] p-4 sm:p-6 lg:p-7 shadow-xl relative overflow-hidden transition-all duration-200">
-      {/* Subtle Ambient Warmth Accent */}
-      <div className="absolute top-0 right-0 w-80 h-80 bg-terracotta-500/[0.025] blur-[100px] pointer-events-none rounded-full" />
-
+    <div className="rounded-2xl bg-theme-card border border-theme-border hover:border-white/[0.18] p-4 sm:p-6 lg:p-7 shadow-sm relative overflow-hidden transition-all duration-200">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-start">
         
         {/* Left Column: Uniform 16:9 Viewport & Thumbnails */}
         <div className="lg:col-span-5 flex flex-col space-y-2 w-full">
           
           {/* Consistent Window Frame (Fixed 16:9 Aspect Ratio) */}
-          <div className="rounded-xl bg-[#080c12] border border-[#202833] overflow-hidden shadow-lg relative w-full group/preview">
+          <div className="rounded-xl bg-[#080c12] border border-theme-border overflow-hidden shadow-lg relative w-full group/preview">
             
             {/* Window Header */}
-            <div className="px-2.5 sm:px-3 py-1 sm:py-1.5 bg-[#141922] border-b border-[#202833] flex items-center justify-between">
+            <div className="px-2.5 sm:px-3 py-1 sm:py-1.5 bg-[#141922] border-b border-theme-border flex items-center justify-between">
               <div className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-red-500/80 inline-block" />
                 <span className="w-2 h-2 rounded-full bg-yellow-500/80 inline-block" />
@@ -121,7 +118,7 @@ export default function ProjectCard({
                 className={`relative w-12 h-7 sm:w-16 sm:h-10 rounded overflow-hidden border shrink-0 transition-all duration-180 cursor-pointer bg-[#070a0f] ${
                   idx === currentImgIndex
                     ? 'border-terracotta-500 ring-1 ring-terracotta-500/40 opacity-100'
-                    : 'border-[#202833] opacity-60 hover:opacity-100 hover:border-slate-500'
+                    : 'border-theme-border opacity-60 hover:opacity-100 hover:border-slate-500'
                 }`}
                 title={img.caption}
                 aria-pressed={idx === currentImgIndex}
@@ -144,7 +141,7 @@ export default function ProjectCard({
                 <span className="text-[9.5px] sm:text-[11px] font-mono text-terracotta-400 font-semibold px-2 py-0.5 rounded bg-terracotta-500/10 border border-terracotta-500/20">
                   {project.badge}
                 </span>
-                <span className="text-[9.5px] sm:text-[11px] font-mono text-slate-300 px-2 py-0.5 rounded bg-[#080c12] border border-[#202833]">
+                <span className="text-[9.5px] sm:text-[11px] font-mono text-slate-300 px-2 py-0.5 rounded bg-[#080c12] border border-theme-border">
                   {project.category}
                 </span>
               </div>
@@ -164,7 +161,7 @@ export default function ProjectCard({
             </div>
 
             {/* Short Description */}
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans mb-2 sm:mb-3">
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-sans mb-2 sm:mb-3">
               {project.shortDescription}
             </p>
 
@@ -200,7 +197,7 @@ export default function ProjectCard({
               {project.techStack.map((tech, tIdx) => (
                 <span
                   key={tIdx}
-                  className="px-1.5 sm:px-2 py-0.5 rounded bg-[#080c12] border border-[#202833] text-[9.5px] sm:text-[10px] font-mono text-slate-300 hover:border-terracotta-500/40 hover:text-white transition-colors"
+                  className="px-1.5 sm:px-2 py-0.5 rounded bg-[#080c12] border border-theme-border text-[9.5px] sm:text-[10px] font-mono text-slate-300 hover:border-terracotta-500/40 hover:text-white transition-colors"
                 >
                   {tech}
                 </span>
@@ -214,7 +211,7 @@ export default function ProjectCard({
               href={project.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-mono font-medium text-slate-200 hover:text-white rounded-lg border border-[#202833] bg-[#080c12] hover:bg-[#151c26] hover:border-terracotta-500/40 btn-interactive text-center"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-mono font-medium text-slate-200 hover:text-white rounded-lg border border-theme-border bg-[#080c12] hover:bg-surface-hover hover:border-terracotta-500/40 btn-interactive text-center"
             >
               <GithubIcon className="w-3.5 h-3.5" />
               <span>GitHub</span>
@@ -224,7 +221,7 @@ export default function ProjectCard({
               href={project.liveDemoUrl}
               target="_blank"
               rel="noreferrer"
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-mono font-semibold text-[#0B1018] rounded-lg bg-terracotta-500 hover:bg-terracotta-600 btn-interactive shadow-sm hover:shadow-[0_0_15px_rgba(240,83,53,0.35)] text-center"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-mono font-semibold text-[#0B1018] rounded-lg bg-terracotta-500 hover:bg-terracotta-600 btn-interactive shadow-sm text-center"
             >
               <span>Live Demo</span>
               <ExternalLink className="w-3.5 h-3.5" />

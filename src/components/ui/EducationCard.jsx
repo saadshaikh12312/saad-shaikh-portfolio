@@ -4,10 +4,10 @@ import { GraduationCap, Calendar, MapPin, BookOpen } from 'lucide-react';
 export default function EducationCard({ edu }) {
   return (
     <div
-      className={`p-4 sm:p-6 rounded-2xl bg-[#11151c] border transition-all duration-180 flex flex-col justify-between relative group ${
+      className={`p-4 sm:p-6 rounded-2xl bg-theme-card border transition-all duration-180 flex flex-col justify-between relative group ${
         edu.isPrimary
-          ? 'border-[#202833] hover:border-terracotta-500/40 hover:bg-[#141924]'
-          : 'border-[#202833] hover:border-white/[0.18] hover:bg-[#131822]'
+          ? 'border-theme-border hover:border-terracotta-500/40 hover:bg-surface-hover'
+          : 'border-theme-border hover:border-white/[0.18] hover:bg-surface-hover'
       }`}
     >
       <div>
@@ -36,7 +36,7 @@ export default function EducationCard({ edu }) {
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1 sm:gap-1.5 self-start px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-[#080c12] border border-[#202833] text-[10.5px] sm:text-[11px] font-mono text-terracotta-400 shrink-0 font-medium">
+          <span className="inline-flex items-center gap-1 sm:gap-1.5 self-start px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-[#080c12] border border-theme-border text-[10.5px] sm:text-[11px] font-mono text-terracotta-400 shrink-0 font-medium">
             <Calendar className="w-3 h-3 text-slate-400" />
             {edu.duration}
           </span>
@@ -53,7 +53,7 @@ export default function EducationCard({ edu }) {
       <div className="pt-2 sm:pt-2.5 border-t border-white/[0.04] flex flex-wrap items-center gap-2 sm:gap-2.5">
         {edu.isPrimary ? (
           <>
-            <div className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-[#080c12] border border-[#202833] flex items-baseline gap-1.5 sm:gap-2">
+            <div className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-[#080c12] border border-theme-border flex items-baseline gap-1.5 sm:gap-2">
               <span className="text-base sm:text-xl font-bold font-mono text-white tracking-tight">
                 {edu.overallCgpa}
               </span>
@@ -62,7 +62,7 @@ export default function EducationCard({ edu }) {
               </span>
             </div>
 
-            <div className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-[#080c12] border border-[#202833] flex items-baseline gap-1.5 sm:gap-2">
+            <div className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-[#080c12] border border-theme-border flex items-baseline gap-1.5 sm:gap-2">
               <span className="text-base sm:text-xl font-bold font-mono text-white tracking-tight">
                 {edu.principalCgpa}
               </span>
@@ -72,7 +72,7 @@ export default function EducationCard({ edu }) {
             </div>
           </>
         ) : (
-          <div className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-[#080c12] border border-[#202833] flex items-baseline gap-1.5 sm:gap-2">
+          <div className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-[#080c12] border border-theme-border flex items-baseline gap-1.5 sm:gap-2">
             <span className="text-base sm:text-xl font-bold font-mono text-white tracking-tight">
               {edu.percentage}
             </span>

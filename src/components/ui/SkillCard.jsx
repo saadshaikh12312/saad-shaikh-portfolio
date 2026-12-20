@@ -19,7 +19,7 @@ export default function SkillCard({ category, skills, index }) {
   const IconComponent = getCategoryIcon(category);
 
   return (
-    <div className="p-4 sm:p-6 rounded-2xl bg-[#11151c] border border-[#202833] hover:border-terracotta-500/40 hover:bg-[#131922] transition-all duration-180 group flex flex-col justify-between">
+    <div className="p-4 sm:p-6 rounded-2xl bg-theme-card border border-theme-border hover:border-terracotta-500/40 hover:bg-surface-hover transition-all duration-180 group flex flex-col justify-between">
       <div>
         {/* Category Card Header */}
         <div className="flex items-center justify-between mb-2.5 sm:mb-3.5 pb-2 sm:pb-2.5 border-b border-white/[0.05]">
@@ -42,7 +42,7 @@ export default function SkillCard({ category, skills, index }) {
           {skills.map((skill, sIdx) => (
             <span
               key={sIdx}
-              className="inline-flex items-center gap-1 sm:gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[10.5px] sm:text-xs font-mono bg-[#080c12] text-slate-200 border border-[#202833] group-hover:border-white/[0.12] hover:border-terracotta-500/40 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[10.5px] sm:text-xs font-mono bg-[#080c12] text-slate-200 border border-theme-border group-hover:border-white/[0.12] hover:border-terracotta-500/40 hover:text-white transition-colors"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-terracotta-500/90" />
               {skill}

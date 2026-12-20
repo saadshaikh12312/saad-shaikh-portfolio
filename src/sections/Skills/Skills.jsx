@@ -19,7 +19,7 @@ export default function Skills() {
       <Container>
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-10 gap-3.5 sm:gap-6">
+        <div className="flex flex-col items-start mb-6 sm:mb-10 gap-4 sm:gap-5">
           <SectionHeading
             eyebrow="SKILLS & TECHNOLOGIES"
             title="Technical Stack & Foundation"
@@ -28,9 +28,10 @@ export default function Skills() {
           />
 
           {/* Filter Bar */}
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#11151c] border border-[#202833] overflow-x-auto no-scrollbar max-w-full w-full sm:w-auto shrink-0">
+          <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-theme-card border border-theme-border max-w-full">
             <button
               onClick={() => setActiveFilter('all')}
+              aria-pressed={activeFilter === 'all'}
               className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono whitespace-nowrap transition-all duration-180 cursor-pointer ${
                 activeFilter === 'all'
                   ? 'bg-terracotta-500 text-[#0B1018] font-semibold shadow-sm'
@@ -44,6 +45,7 @@ export default function Skills() {
               <button
                 key={cat.category}
                 onClick={() => setActiveFilter(cat.category)}
+                aria-pressed={activeFilter === cat.category}
                 className={`px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono whitespace-nowrap transition-all duration-180 cursor-pointer ${
                   activeFilter === cat.category
                     ? 'bg-terracotta-500 text-[#0B1018] font-semibold shadow-sm'

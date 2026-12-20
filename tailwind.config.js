@@ -56,7 +56,6 @@ export default {
       },
       boxShadow: {
         'subtle': '0 4px 20px -2px rgba(0, 0, 0, 0.5)',
-        'accent-glow': '0 0 25px -5px rgba(240, 83, 53, 0.3)',
       },
       animation: {
         'pulse-subtle': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',

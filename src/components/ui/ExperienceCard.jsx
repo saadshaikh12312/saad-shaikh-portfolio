@@ -3,7 +3,7 @@ import { Briefcase, Calendar, MapPin } from 'lucide-react';
 
 export default function ExperienceCard({ exp }) {
   return (
-    <div className="p-4 sm:p-7 rounded-2xl bg-[#11151c] border border-[#202833] hover:border-terracotta-500/40 hover:bg-[#131822] transition-all duration-180 relative group">
+    <div className="p-4 sm:p-7 rounded-2xl bg-theme-card border border-theme-border hover:border-terracotta-500/40 hover:bg-surface-hover transition-all duration-180 relative group">
       {/* Header: Role, Company, Duration & Location */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 pb-3 sm:pb-3.5 mb-3 sm:mb-3.5 border-b border-white/[0.06]">
         <div className="flex items-start gap-2.5 sm:gap-3">
@@ -14,7 +14,7 @@ export default function ExperienceCard({ exp }) {
             <h3 className="text-sm sm:text-lg lg:text-xl font-bold text-white font-sans flex flex-wrap items-center gap-1.5">
               <span>{exp.role}</span>
               {exp.type && (
-                <span className="text-[10px] sm:text-[11px] font-mono text-slate-300 font-normal px-2 py-0.5 rounded bg-[#080c12] border border-[#202833]">
+                <span className="text-[10px] sm:text-[11px] font-mono text-slate-300 font-normal px-2 py-0.5 rounded bg-[#080c12] border border-theme-border">
                   ({exp.type})
                 </span>
               )}
@@ -26,11 +26,11 @@ export default function ExperienceCard({ exp }) {
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[10.5px] sm:text-xs font-mono text-slate-300 self-start sm:self-auto">
-          <span className="flex items-center gap-1 sm:gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-[#080c12] border border-[#202833] text-slate-200 font-medium">
+          <span className="flex items-center gap-1 sm:gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-[#080c12] border border-theme-border text-slate-200 font-medium">
             <Calendar className="w-3 h-3 text-terracotta-400" />
             {exp.duration}
           </span>
-          <span className="flex items-center gap-1 sm:gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-[#080c12] border border-[#202833] text-slate-300">
+          <span className="flex items-center gap-1 sm:gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-[#080c12] border border-theme-border text-slate-300">
             <MapPin className="w-3 h-3 text-slate-400" />
             {exp.location}
           </span>
@@ -38,7 +38,7 @@ export default function ExperienceCard({ exp }) {
       </div>
 
       {/* Description */}
-      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans mb-3 sm:mb-4">
+      <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-sans mb-3 sm:mb-4">
         {exp.description}
       </p>
 
@@ -50,7 +50,7 @@ export default function ExperienceCard({ exp }) {
         {exp.coreAreas.map((area, aIdx) => (
           <span
             key={aIdx}
-            className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-[#080c12] border border-[#202833] text-[10.5px] sm:text-xs font-mono text-slate-300 hover:border-terracotta-500/40 hover:text-white transition-colors"
+            className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-[#080c12] border border-theme-border text-[10.5px] sm:text-xs font-mono text-slate-300 hover:border-terracotta-500/40 hover:text-white transition-colors"
           >
             {area}
           </span>

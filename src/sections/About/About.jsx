@@ -26,7 +26,7 @@ export default function About() {
                 {personalInfo.aboutHeadline}
               </h2>
 
-              <div className="p-3.5 sm:p-5 rounded-xl bg-[#11151c] border border-[#202833] space-y-1 sm:space-y-1.5">
+              <div className="p-3.5 sm:p-5 rounded-xl bg-theme-card border border-theme-border space-y-1 sm:space-y-1.5">
                 <span className="text-[10px] font-mono text-terracotta-400 uppercase tracking-wider block font-semibold">
                   DUAL-STACK SPECIALIZATION
                 </span>
@@ -36,7 +36,7 @@ export default function About() {
               </div>
 
               <div className="pt-0.5">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-[#11151c] border border-[#202833] text-xs font-mono text-slate-300">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-theme-card border border-theme-border text-xs font-mono text-slate-300">
                   <MapPin className="w-3.5 h-3.5 text-terracotta-400" />
                   <span>{personalInfo.location}</span>
                 </div>
@@ -46,7 +46,7 @@ export default function About() {
 
           {/* Right Column: Narrative + 4 Capability Cards (7 cols) */}
           <div className="lg:col-span-7 space-y-4 sm:space-y-5 md:space-y-6">
-            <div className="space-y-2.5 sm:space-y-3 text-slate-300 leading-relaxed text-xs sm:text-sm md:text-base font-sans">
+            <div className="space-y-2.5 sm:space-y-3 text-slate-300 leading-relaxed text-sm md:text-base font-sans">
               {personalInfo.aboutNarrative.map((paragraph, index) => (
                 <p key={index} className="text-slate-300 leading-relaxed">
                   {paragraph}
@@ -61,7 +61,7 @@ export default function About() {
                 return (
                   <div 
                     key={card.id}
-                    className="p-3.5 sm:p-4.5 rounded-xl bg-[#11151c] border border-[#202833] hover:border-terracotta-500/40 hover:bg-[#131922] transition-all duration-180 group flex flex-col justify-between"
+                    className="p-3.5 sm:p-4.5 rounded-xl bg-theme-card border border-theme-border hover:border-terracotta-500/40 hover:bg-surface-hover transition-all duration-180 group flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-1.5 sm:mb-2">
@@ -77,7 +77,7 @@ export default function About() {
                         {card.title}
                       </h3>
 
-                      <p className="text-[11px] sm:text-xs text-slate-300 leading-relaxed font-sans">
+                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans">
                         {card.desc}
                       </p>
                     </div>

@@ -18,10 +18,10 @@ export default function Navbar() {
     return () => document.body.classList.remove('mobile-menu-open');
   }, [mobileMenuOpen]);
 
-  // The mobile panel disappears at Tailwind's md breakpoint.
+  // The mobile panel disappears at Tailwind's xl breakpoint.
   // Close its state as well, so resizing cannot leave the page locked.
   useEffect(() => {
-    const desktopQuery = window.matchMedia('(min-width: 768px)');
+    const desktopQuery = window.matchMedia('(min-width: 1280px)');
     const closeOnDesktop = (event) => {
       if (event.matches) setMobileMenuOpen(false);
     };
@@ -50,13 +50,13 @@ export default function Navbar() {
   };
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 w-full transition-colors duration-200 bg-[#0B1018] ${
+    <header className={`fixed top-0 left-0 right-0 z-50 w-full transition-colors duration-200 bg-theme-bg ${
       isScrolled 
-        ? 'border-b border-[#283342] shadow-md shadow-black/40' 
-        : 'border-b border-[#283342]/60'
+        ? 'border-b border-theme-border shadow-md shadow-black/40'
+        : 'border-b border-theme-border/60'
     }`}>
       <Container>
-        <div className="flex items-center justify-between h-16 sm:h-18">
+        <div className="flex items-center justify-between gap-3 h-16 sm:h-18">
           
           {/* Wordmark with Accent Dot */}
           <a
@@ -75,7 +75,7 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Center Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1 bg-[#111823] px-2 py-1.5 rounded-xl border border-[#283342]">
+          <nav className="hidden xl:flex items-center gap-1 bg-theme-secondary px-2 py-1.5 rounded-xl border border-theme-border">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -86,7 +86,7 @@ export default function Navbar() {
                   aria-current={isActive ? 'location' : undefined}
                   className={`px-3 py-1 text-xs font-mono rounded-lg transition-all duration-180 relative ${
                     isActive
-                      ? 'text-[#F5F7FA] bg-[#151D28] border border-[#FF986B]/60 font-semibold shadow-sm'
+                      ? 'text-[#FF986B] bg-theme-card border border-[#FF986B]/60 font-semibold'
                       : 'text-[#AAB6C6] hover:text-[#F5F7FA] hover:bg-white/[0.04] border border-transparent'
                   }`}
                 >
@@ -97,13 +97,13 @@ export default function Navbar() {
           </nav>
 
           {/* Right Action Buttons */}
-          <div className="hidden sm:flex items-center gap-2.5">
+          <div className="hidden md:flex items-center gap-2.5 ml-auto xl:ml-0">
             {/* Secondary GitHub Link */}
             <a
               href={personalInfo.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono text-[#F5F7FA] hover:text-white rounded-xl bg-[#111823] border border-[#283342] hover:border-[#FF986B]/50 transition-colors btn-interactive"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono text-[#F5F7FA] hover:text-white rounded-xl bg-theme-secondary border border-theme-border hover:border-[#FF986B]/50 transition-colors btn-interactive"
               aria-label="GitHub Profile"
             >
               <GithubIcon className="w-3.5 h-3.5" />
@@ -126,7 +126,7 @@ export default function Navbar() {
           <button
             ref={menuToggleRef}
             onClick={() => setMobileMenuOpen((open) => !open)}
-            className={`mobile-menu-toggle md:hidden p-2 rounded-lg text-slate-300 hover:text-white bg-[#111823] border border-[#283342] hover:border-[#FF986B]/50 cursor-pointer ${mobileMenuOpen ? 'is-open' : ''}`}
+            className={`mobile-menu-toggle xl:hidden p-2 rounded-lg text-slate-300 hover:text-white bg-theme-secondary border border-theme-border hover:border-[#FF986B]/50 cursor-pointer ${mobileMenuOpen ? 'is-open' : ''}`}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation-panel"
@@ -143,9 +143,9 @@ export default function Navbar() {
       <div
         id="mobile-navigation-panel"
         aria-hidden={!mobileMenuOpen}
-        className={`mobile-navigation-panel md:hidden absolute top-full left-0 right-0 z-50 ${mobileMenuOpen ? 'is-open' : ''}`}
+        className={`mobile-navigation-panel xl:hidden absolute top-full left-0 right-0 z-50 ${mobileMenuOpen ? 'is-open' : ''}`}
       >
-        <div className="mobile-navigation-inner mx-3 mt-2 mb-3 rounded-2xl border border-[#283342] bg-[#0B1018]/[0.98] shadow-[0_18px_50px_rgba(0,0,0,0.5)]">
+        <div className="mobile-navigation-inner mx-3 mt-2 mb-3 rounded-2xl border border-theme-border bg-theme-bg shadow-[0_18px_50px_rgba(0,0,0,0.5)]">
           <div className="flex flex-col gap-1 p-2.5">
             {navLinks.map((link, index) => {
               const isActive = activeSection === link.id;
@@ -159,7 +159,7 @@ export default function Navbar() {
                   style={{ '--menu-item-index': index }}
                   className={`mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium ${
                     isActive
-                      ? 'text-[#F5F7FA] bg-[#151D28] border border-[#FF986B]/40 font-semibold'
+                      ? 'text-[#FF986B] bg-theme-card border border-[#FF986B]/40 font-semibold'
                       : 'text-[#AAB6C6] border border-transparent hover:text-white hover:bg-white/[0.035]'
                   }`}
                 >
@@ -170,14 +170,14 @@ export default function Navbar() {
             })}
           </div>
 
-          <div className="mobile-menu-actions mx-3 flex items-center gap-2.5 border-t border-[#283342] pt-3 pb-3">
+          <div className="mobile-menu-actions mx-3 flex items-center gap-2.5 border-t border-theme-border pt-3 pb-3">
             <a
               href={personalInfo.github}
               target="_blank"
               rel="noreferrer"
               tabIndex={mobileMenuOpen ? 0 : -1}
               onClick={() => setMobileMenuOpen(false)}
-              className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 text-xs font-mono text-[#F5F7FA] hover:text-white rounded-xl border border-[#283342] bg-[#111823] hover:border-[#FF986B]/40 btn-interactive"
+              className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 text-xs font-mono text-[#F5F7FA] hover:text-white rounded-xl border border-theme-border bg-theme-secondary hover:border-[#FF986B]/40 btn-interactive"
             >
               <GithubIcon className="w-4 h-4" />
               <span>GitHub</span>

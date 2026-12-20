@@ -7,14 +7,14 @@ import SocialLinks from '../common/SocialLinks';
 
 export default function Footer() {
   return (
-    <footer className="py-6 sm:py-10 border-t border-[#202833] bg-[#070a0f] text-slate-400">
+    <footer className="py-6 sm:py-10 border-t border-theme-border bg-[#070a0f] text-slate-400">
       <Container className="space-y-4 sm:space-y-5">
         
         {/* Top Footer Row */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-5 border-b border-white/[0.06]">
           
           <div className="flex flex-wrap items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-terracotta-500 shadow-[0_0_8px_rgba(240,83,53,0.7)] inline-block" />
+            <span className="w-2 h-2 rounded-full bg-terracotta-500 inline-block" />
             <span className="font-sans font-bold text-white text-sm sm:text-base tracking-tight">
               {personalInfo.name}
             </span>

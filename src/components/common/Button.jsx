@@ -2,7 +2,7 @@ import React from 'react';
 import { cn } from '../../utils/helpers';
 
 /**
- * Reusable Button component supporting primary, secondary, peach, and gradient outline variants.
+ * Reusable Button component supporting primary, secondary, peach, and solid outline variants.
  * Renders either as an HTML `<button>` or an `<a>` tag when `href` is provided.
  */
 export default function Button({
@@ -21,10 +21,10 @@ export default function Button({
   const baseStyles = 'inline-flex items-center justify-center gap-2 font-mono text-xs font-semibold rounded-xl transition-all duration-180 cursor-pointer select-none';
 
   const variants = {
-    primary: 'bg-terracotta-500 hover:bg-terracotta-600 text-[#0B1018] shadow-sm hover:shadow-[0_0_15px_rgba(240,83,53,0.35)] btn-interactive',
-    secondary: 'bg-[#111823] hover:bg-[#151D28] text-[#F5F7FA] border border-[#283342] hover:border-[#FF986B]/50 btn-interactive',
+    primary: 'bg-terracotta-500 hover:bg-terracotta-600 text-[#0B1018] shadow-sm btn-interactive',
+    secondary: 'bg-theme-secondary hover:bg-theme-card text-[#F5F7FA] border border-theme-border hover:border-[#FF986B]/50 btn-interactive',
     peach: 'bg-[#FFB58F] hover:bg-[#FF986B] text-[#0B1018] shadow-sm btn-interactive',
-    gradient: 'btn-gradient-border text-slate-200 hover:text-white',
+    outline: 'btn-outline text-slate-200 hover:text-white',
     ghost: 'text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent',
   };
 

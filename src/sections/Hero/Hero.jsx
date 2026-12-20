@@ -9,13 +9,7 @@ import './Hero.css';
 
 export default function Hero() {
   return (
-    <section id="home" className="relative pt-20 sm:pt-24 md:pt-28 pb-12 sm:pb-16 md:pb-20 overflow-hidden bg-[#0B1018]">
-      {/* Background Subtle Grid */}
-      <div className="absolute inset-0 bg-grid-subtle pointer-events-none opacity-40" />
-
-      {/* Faint single ambient warmth */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[500px] h-[250px] sm:h-[300px] bg-[#FF986B]/[0.03] blur-[120px] pointer-events-none rounded-full" />
-
+    <section id="home" className="relative pt-20 sm:pt-24 md:pt-28 pb-12 sm:pb-16 md:pb-20 overflow-hidden bg-theme-bg">
       <Container className="relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
 
@@ -45,7 +39,7 @@ export default function Hero() {
             </div>
 
             {/* Concise Editorial Statement */}
-            <p className="text-sm sm:text-base text-[#AAB6C6] leading-relaxed max-w-xl font-sans pt-0.5">
+            <p className="text-sm sm:text-base lg:text-[17px] text-[#AAB6C6] leading-relaxed max-w-xl font-sans pt-0.5">
               {personalInfo.heroStatement}
             </p>
 
@@ -54,7 +48,7 @@ export default function Hero() {
               {/* Primary Call to Action: View My Work */}
               <a
                 href="#projects"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-[#0B1018] text-xs sm:text-sm font-mono font-semibold btn-interactive shadow-sm hover:shadow-[0_0_15px_rgba(240,83,53,0.35)]"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-[#0B1018] text-xs sm:text-sm font-mono font-semibold btn-interactive shadow-sm"
               >
                 <span>View My Work</span>
                 <ArrowRight className="w-4 h-4" />
@@ -63,7 +57,7 @@ export default function Hero() {
               {/* Secondary Call to Action: Contact Me */}
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#111823] hover:bg-[#151D28] text-[#F5F7FA] border border-[#283342] hover:border-[#FF986B]/50 text-xs sm:text-sm font-mono font-semibold btn-interactive transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-theme-secondary hover:bg-theme-card text-[#F5F7FA] border border-theme-border hover:border-[#FF986B]/50 text-xs sm:text-sm font-mono font-semibold btn-interactive transition-colors"
               >
                 <Mail className="w-4 h-4 text-[#FF986B]" />
                 <span>Contact Me</span>
@@ -82,7 +76,7 @@ export default function Hero() {
             </div>
 
             {/* Minimal Social & Verification Strip */}
-            <div className="pt-2 sm:pt-3 border-t border-[#283342] w-full flex flex-wrap items-center gap-2 sm:gap-4 text-xs font-mono text-[#AAB6C6]">
+            <div className="pt-2 sm:pt-3 border-t border-theme-border w-full flex flex-wrap items-center gap-2 sm:gap-4 text-xs font-mono text-[#AAB6C6]">
               <span className="text-[11px] uppercase tracking-wider text-[#AAB6C6]/70">
                 PROFILES:
               </span>

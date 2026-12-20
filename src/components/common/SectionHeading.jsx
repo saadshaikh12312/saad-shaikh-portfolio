@@ -27,7 +27,7 @@ export default function SectionHeading({
       )}
 
       {description && (
-        <p className="text-xs sm:text-sm md:text-base text-slate-300 font-sans leading-relaxed">
+        <p className="text-sm md:text-base text-slate-300 font-sans leading-relaxed">
           {description}
         </p>
       )}

@@ -38,14 +38,6 @@
   background: #2b3648;
 }
 
-/* Ultra-subtle architectural grid pattern (Pure background decoration without masking content) */
-.bg-grid-subtle {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-}
-
 /* Button & Interactive Hover Tokens - Fixed 1px border throughout to prevent layout shift */
 .btn-interactive {
   transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
@@ -58,38 +50,19 @@
   transform: translateY(0) scale(0.98);
 }
 
-/* Transparent Button with Smooth Warm Gradient Border on Hover */
-.btn-gradient-border {
-  position: relative;
-  background-color: transparent;
-  transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms ease;
-  will-change: transform;
+/* Solid outline button, including a visible border in its resting state. */
+.btn-outline {
+  border: 1px solid #283342;
+  background-color: #111823;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
 }
-.btn-gradient-border::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, #f05335, #ff7a45);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 220ms ease;
-  pointer-events: none;
+.btn-outline:hover {
+  border-color: #FF986B;
+  background-color: #192331;
+  color: #F5F7FA;
 }
-.btn-gradient-border:hover::before {
-  opacity: 1;
-}
-.btn-gradient-border:hover {
-  border-color: transparent;
-  background-color: rgba(240, 83, 53, 0.06);
-  box-shadow: 0 0 16px rgba(240, 83, 53, 0.22);
-  transform: translateY(-2px);
-}
-.btn-gradient-border:active {
-  transform: translateY(0) scale(0.98);
+.btn-outline:active {
+  background-color: #111823;
 }
 
 /* Clean Surface Card */
@@ -119,7 +92,7 @@
 
   /* Keep the fixed header visually solid; no content should bleed through it. */
   header.fixed {
-    background: #080c12 !important;
+    background: #0B1018 !important;
     isolation: isolate;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -235,7 +208,7 @@
   #projects .space-y-6 > :not([hidden]) ~ :not([hidden]) {
     margin-top: 1rem !important;
   }
-  #projects .rounded-2xl.bg-\[\#11151c\] {
+  #projects .rounded-2xl.bg-theme-card {
     padding: 0.8rem !important;
   }
   #projects .aspect-\[16\/9\] {
@@ -288,14 +261,14 @@
 }
 
 @media (hover: none) {
-  .btn-interactive:hover, .btn-gradient-border:hover {
+  .btn-interactive:hover, .btn-outline:hover {
     transform: none;
     box-shadow: none;
   }
 }
 
-/* Only lock scrolling while the mobile dropdown is visible. */
-@media (max-width: 767.98px) {
+/* Only lock scrolling while the compact navigation dropdown is visible. */
+@media (max-width: 1279.98px) {
   body.mobile-menu-open {
     overflow: hidden;
   }
@@ -311,9 +284,9 @@
   transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
 }
 .mobile-menu-toggle.is-open {
-  border-color: rgba(240, 83, 53, 0.45);
-  background: #151923;
-  box-shadow: 0 0 0 3px rgba(240, 83, 53, 0.07);
+  border-color: #FF986B;
+  background: #151D28;
+  box-shadow: none;
 }
 .mobile-menu-icon {
   display: inline-flex;

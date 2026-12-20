@@ -238,6 +238,8 @@ Configure GitHub Actions with standard Vite static output targeting the `dist` d
 
 ## 🔍 Technical SEO & Performance Highlights
 
+- **Flat visual design:** Solid dark surfaces, a single peach-orange accent, consistent borders and readable typography; no CSS color gradients or decorative glow overlays.
+
 - **Screenshot optimization:** Lossless full-resolution WebP screenshots preserve detail; 160px-wide thumbnails and browser lazy loading avoid downloading all full-size images at once.
 - **Immediate startup:** The portfolio renders without an artificial timer or blocking intro overlay.
 - **Usable cursor:** Decorative ring only for a fine mouse pointer, with native cursors retained and reduced-motion preferences respected.
