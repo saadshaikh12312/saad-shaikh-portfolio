@@ -23,25 +23,6 @@
   }
 }
 
-/* Hide default native cursor on desktop fine-pointer devices when custom cursor is active */
-@media (pointer: fine) {
-  html.has-custom-cursor,
-  html.has-custom-cursor *,
-  html.has-custom-cursor a,
-  html.has-custom-cursor button,
-  html.has-custom-cursor input,
-  html.has-custom-cursor textarea,
-  html.has-custom-cursor select,
-  html.has-custom-cursor label,
-  html.has-custom-cursor summary,
-  html.has-custom-cursor [role="button"],
-  html.has-custom-cursor .cursor-pointer,
-  html.has-custom-cursor .btn-interactive,
-  html.has-custom-cursor .btn-gradient-border {
-    cursor: none !important;
-  }
-}
-
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
@@ -414,17 +395,12 @@
   }
 }
 
-/* A native dialog renders above the custom cursor; restore the system cursor
-   within the lightbox so its controls remain visible and usable. */
+/* Native lightbox backdrop */
 .project-screenshot-dialog::backdrop {
   background: rgba(0, 0, 0, 0.9);
   backdrop-filter: blur(10px);
   cursor: zoom-out;
 }
-html.has-custom-cursor .project-screenshot-dialog,
-html.has-custom-cursor .project-screenshot-dialog * {
-  cursor: auto !important;
-}
-html.has-custom-cursor .project-screenshot-dialog button {
-  cursor: pointer !important;
+.project-screenshot-dialog button {
+  cursor: pointer;
 }

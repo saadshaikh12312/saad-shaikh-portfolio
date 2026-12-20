@@ -23,26 +23,26 @@ saad-shaikh-portfolio/
 │   ├── saad-shaikh-profile.webp             # High-resolution (800x800) WebP profile photo
 │   ├── saad-shaikh-profile-400.webp         # Mobile-optimized (400x400) WebP profile photo
 │   ├── saad-shaikh-profile.jpg              # JPEG fallback profile photo
-│   ├── images/                              # Verified project screenshot assets
+│   ├── images/                              # Lossless WebP screenshots + small -thumb.webp previews
 │   │   ├── bookloop/                        # Screenshots for BookLoop platform
-│   │   │   ├── 01-browse-books.png          # Available books catalog & filter view
-│   │   │   ├── 02-landing.png               # Landing banner & student marketplace view
-│   │   │   └── 03-add-book.png              # Add/Host book listing form view
+│   │   │   ├── 01-browse-books.webp          # Available books catalog & filter view
+│   │   │   ├── 02-landing.webp               # Landing banner & student marketplace view
+│   │   │   └── 03-add-book.webp              # Add/Host book listing form view
 │   │   └── wonderlust/                      # Screenshots for Wonderlust platform
-│   │       ├── 01-home-explore.png          # Explore listings & category filter bar
-│   │       ├── 02-listing-details.png       # Accommodation details & pricing view
-│   │       ├── 03-mapbox.png                # Interactive Mapbox geolocation view
-│   │       ├── 04-add-listing.png           # Add new listing creation form
-│   │       ├── 05-update-listing.png        # Edit/Update listing view
-│   │       ├── 06-signup.png                # User registration view
-│   │       ├── 07-login.png                 # User authentication view
-│   │       └── 08-reviews.png               # Review & 5-star rating subsystem
+│   │       ├── 01-home-explore.webp          # Explore listings & category filter bar
+│   │       ├── 02-listing-details.webp       # Accommodation details & pricing view
+│   │       ├── 03-mapbox.webp                # Interactive Mapbox geolocation view
+│   │       ├── 04-add-listing.webp           # Add new listing creation form
+│   │       ├── 05-update-listing.webp        # Edit/Update listing view
+│   │       ├── 06-signup.webp                # User registration view
+│   │       ├── 07-login.webp                 # User authentication view
+│   │       └── 08-reviews.webp               # Review & 5-star rating subsystem
 │   └── resume/                              # Official downloadable PDF resume
 │       └── SaadResume_MERN.pdf
 │
 ├── src/                                     # Application source code
 │   ├── app/                                 # Core application shell & mounting
-│   │   ├── App.jsx                          # Main page composition, loading state & cursor wrapper
+│   │   ├── App.jsx                          # Main page composition; content renders without a timed intro
 │   │   └── main.jsx                         # React 18 root mounting & global style imports
 │   │
 │   ├── components/                          # Reusable, domain-agnostic UI building blocks
@@ -68,8 +68,7 @@ saad-shaikh-portfolio/
 │   │   │   └── EducationCard.jsx            # Academic credentials card with CGPA/percentage pills
 │   │   │
 │   │   └── feedback/                        # User experience & interaction feedback
-│   │       ├── LoadingScreen.jsx            # First-load intro sequence with progress bar
-│   │       └── CustomCursor.jsx             # Smooth lerp-following cursor for desktop fine pointers
+│   │       └── CustomCursor.jsx             # Decorative cursor ring; native pointer stays available
 │   │
 │   ├── sections/                            # Page-level domain sections
 │   │   ├── Hero/
@@ -238,6 +237,11 @@ Configure GitHub Actions with standard Vite static output targeting the `dist` d
 ---
 
 ## 🔍 Technical SEO & Performance Highlights
+
+- **Screenshot optimization:** Lossless full-resolution WebP screenshots preserve detail; 160px-wide thumbnails and browser lazy loading avoid downloading all full-size images at once.
+- **Immediate startup:** The portfolio renders without an artificial timer or blocking intro overlay.
+- **Usable cursor:** Decorative ring only for a fine mouse pointer, with native cursors retained and reduced-motion preferences respected.
+- **Centralized profile:** Profile text and capability data live in `src/data/personal.js`, separate from presentation components.
 
 - **Structured Data:** Person & WebSite entities configured via Schema.org JSON-LD in `index.html`.
 - **Open Graph & Twitter Cards:** Comprehensive 1200×630 branded preview metadata (`og-image.png`).

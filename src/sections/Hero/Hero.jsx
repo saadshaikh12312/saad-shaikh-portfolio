@@ -8,8 +8,6 @@ import ProfileVisual from './ProfileVisual';
 import './Hero.css';
 
 export default function Hero() {
-  const heroDescription = "I build practical full-stack web applications across both the MERN and Java ecosystems, focusing on dependable backend APIs, responsive web interfaces, and clean, problem-solving code.";
-
   return (
     <section id="home" className="relative pt-20 sm:pt-24 md:pt-28 pb-12 sm:pb-16 md:pb-20 overflow-hidden bg-[#0B1018]">
       {/* Background Subtle Grid */}
@@ -48,7 +46,7 @@ export default function Hero() {
 
             {/* Concise Editorial Statement */}
             <p className="text-sm sm:text-base text-[#AAB6C6] leading-relaxed max-w-xl font-sans pt-0.5">
-              {heroDescription}
+              {personalInfo.heroStatement}
             </p>
 
             {/* Action Buttons Hierarchy */}

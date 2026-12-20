@@ -5,32 +5,7 @@ import Container from '../../components/layout/Container';
 import SectionWrapper from '../../components/layout/SectionWrapper';
 
 export default function About() {
-  const cards = [
-    {
-      number: "01",
-      title: "Java Backend",
-      desc: "Building structured REST APIs and backend services with Java, Spring Boot, and MySQL.",
-      icon: Server
-    },
-    {
-      number: "02",
-      title: "MERN Stack",
-      desc: "Developing full-stack applications with MongoDB, Express.js, React, and Node.js.",
-      icon: Layers
-    },
-    {
-      number: "03",
-      title: "Frontend UI",
-      desc: "Crafting clean, responsive interfaces with React, HTML5, CSS3, Tailwind, and Bootstrap.",
-      icon: Layout
-    },
-    {
-      number: "04",
-      title: "Core CS",
-      desc: "Applying Data Structures & Algorithms, OOP principles, DBMS normalization, and clean MVC workflows.",
-      icon: Code2
-    }
-  ];
+  const capabilityIcons = { java: Server, mern: Layers, frontend: Layout, "core-cs": Code2 };
 
   return (
     <SectionWrapper id="about">
@@ -81,11 +56,11 @@ export default function About() {
 
             {/* 4 Capability Cards Grid */}
             <div className="pt-1 sm:pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
-              {cards.map((card, idx) => {
-                const IconComponent = card.icon;
+              {personalInfo.capabilities.map((card) => {
+                const IconComponent = capabilityIcons[card.id];
                 return (
                   <div 
-                    key={idx} 
+                    key={card.id}
                     className="p-3.5 sm:p-4.5 rounded-xl bg-[#11151c] border border-[#202833] hover:border-terracotta-500/40 hover:bg-[#131922] transition-all duration-180 group flex flex-col justify-between"
                   >
                     <div>

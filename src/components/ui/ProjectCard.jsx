@@ -78,6 +78,8 @@ export default function ProjectCard({
                 <img
                   key={currentImage.url}
                   src={currentImage.url}
+                  loading="lazy"
+                  decoding="async"
                   alt={`${project.title} - ${currentImage.caption}`}
                   className="w-full h-full object-cover object-top transition-transform duration-300 group-hover/preview:scale-[1.02]"
                 />
@@ -122,9 +124,10 @@ export default function ProjectCard({
                     : 'border-[#202833] opacity-60 hover:opacity-100 hover:border-slate-500'
                 }`}
                 title={img.caption}
+                aria-pressed={idx === currentImgIndex}
                 type="button"
               >
-                <img src={img.url} alt={img.caption} className="w-full h-full object-cover object-top" />
+                <img src={img.thumbnailUrl} loading="lazy" decoding="async" alt={img.caption} className="w-full h-full object-cover object-top" />
               </button>
             ))}
           </div>

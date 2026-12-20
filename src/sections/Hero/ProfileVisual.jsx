@@ -58,11 +58,11 @@ export default function ProfileVisual() {
               />
               <img 
                 src={personalInfo.profilePhotoFallback} 
-                alt="Saad Shaikh, Full-Stack Developer" 
+                alt={`${personalInfo.name}, ${personalInfo.role}`}
                 width="360" 
                 height="360" 
                 loading="eager"
-                fetchPriority="high"
+                fetchpriority="high"
                 decoding="async"
                 className="w-full h-full rounded-full object-cover object-center"
               />
@@ -79,16 +79,16 @@ export default function ProfileVisual() {
             {personalInfo.name}
           </div>
           <div className="text-xs text-[#AAB6C6] font-mono mt-0.5">
-            Full-Stack Developer
+            {personalInfo.role}
           </div>
           <div className="text-[11px] text-[#AAB6C6]/80 font-mono">
-            Pune, Maharashtra
+            {personalInfo.locationShort}
           </div>
         </div>
 
         <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#10b981]/10 border border-[#10b981]/20 text-[11px] font-mono text-[#10b981] shrink-0 font-medium">
           <span className="w-1.5 h-1.5 rounded-full bg-[#10b981]" />
-          <span>Available</span>
+          <span>{personalInfo.statusLabel}</span>
         </div>
       </div>
 

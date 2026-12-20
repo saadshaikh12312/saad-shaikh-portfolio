@@ -5,19 +5,19 @@ export const socialLinks = [
     name: 'GitHub',
     url: personalInfo.github,
     icon: 'github',
-    ariaLabel: 'Saad Shaikh on GitHub',
+    ariaLabel: `${personalInfo.name} on GitHub`,
   },
   {
     name: 'LinkedIn',
     url: personalInfo.linkedin,
     icon: 'linkedin',
-    ariaLabel: 'Saad Shaikh on LinkedIn',
+    ariaLabel: `${personalInfo.name} on LinkedIn`,
   },
   {
     name: 'LeetCode',
     url: personalInfo.leetcode,
     icon: 'leetcode',
-    ariaLabel: 'Saad Shaikh on LeetCode',
+    ariaLabel: `${personalInfo.name} on LeetCode`,
   },
   {
     name: 'Email',

@@ -70,7 +70,7 @@ export default function Navbar() {
             </span>
             <span className="hidden sm:inline-block text-slate-500 text-xs mx-0.5">•</span>
             <span className="hidden sm:inline-block font-mono text-[11px] text-[#AAB6C6]">
-              MERN + JAVA
+              {personalInfo.stackLabel}
             </span>
           </a>
 

@@ -182,7 +182,7 @@ export default function Contact() {
                   <div>
                     <span className="text-[9px] sm:text-[10px] font-mono text-slate-400 block uppercase">RESUME</span>
                     <span className="text-xs sm:text-sm font-sans text-white font-medium">
-                      Saad_Shaikh_Resume.pdf
+                      {personalInfo.downloadResumeName}
                     </span>
                   </div>
                 </div>

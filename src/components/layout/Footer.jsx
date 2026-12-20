@@ -42,7 +42,7 @@ export default function Footer() {
         {/* Bottom Footer Row */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono text-slate-400">
           <div className="text-[11px] sm:text-xs">
-            © 2026 {personalInfo.name} — Full-Stack Developer (MERN & Java)
+            © 2026 {personalInfo.name} — {personalInfo.role} ({personalInfo.stackSummary})
           </div>
 
           <div className="flex items-center justify-between w-full sm:w-auto gap-4">

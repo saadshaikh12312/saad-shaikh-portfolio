@@ -36,35 +36,43 @@ export const projectsData = [
     liveDemoUrl: "https://wonderlust-rqhl.onrender.com/listings",
     images: [
       {
-        url: "/images/wonderlust/01-home-explore.png",
+        url: "/images/wonderlust/01-home-explore.webp",
+        thumbnailUrl: "/images/wonderlust/01-home-explore-thumb.webp",
         caption: "Explore Listings & Category Filter Bar"
       },
       {
-        url: "/images/wonderlust/02-listing-details.png",
+        url: "/images/wonderlust/02-listing-details.webp",
+        thumbnailUrl: "/images/wonderlust/02-listing-details-thumb.webp",
         caption: "Accommodation Details & Pricing View"
       },
       {
-        url: "/images/wonderlust/03-mapbox.png",
+        url: "/images/wonderlust/03-mapbox.webp",
+        thumbnailUrl: "/images/wonderlust/03-mapbox-thumb.webp",
         caption: "Interactive Mapbox Geolocation"
       },
       {
-        url: "/images/wonderlust/04-add-listing.png",
+        url: "/images/wonderlust/04-add-listing.webp",
+        thumbnailUrl: "/images/wonderlust/04-add-listing-thumb.webp",
         caption: "Add New Listing Creation Form"
       },
       {
-        url: "/images/wonderlust/05-update-listing.png",
+        url: "/images/wonderlust/05-update-listing.webp",
+        thumbnailUrl: "/images/wonderlust/05-update-listing-thumb.webp",
         caption: "Update / Edit Existing Listing"
       },
       {
-        url: "/images/wonderlust/06-signup.png",
+        url: "/images/wonderlust/06-signup.webp",
+        thumbnailUrl: "/images/wonderlust/06-signup-thumb.webp",
         caption: "User Account Registration"
       },
       {
-        url: "/images/wonderlust/07-login.png",
+        url: "/images/wonderlust/07-login.webp",
+        thumbnailUrl: "/images/wonderlust/07-login-thumb.webp",
         caption: "User Authentication Login"
       },
       {
-        url: "/images/wonderlust/08-reviews.png",
+        url: "/images/wonderlust/08-reviews.webp",
+        thumbnailUrl: "/images/wonderlust/08-reviews-thumb.webp",
         caption: "Review & 5-Star Rating Subsystem"
       }
     ]
@@ -106,15 +114,18 @@ export const projectsData = [
     liveDemoUrl: "https://bookloop-8vh5.onrender.com/",
     images: [
       {
-        url: "/images/bookloop/01-browse-books.png",
+        url: "/images/bookloop/01-browse-books.webp",
+        thumbnailUrl: "/images/bookloop/01-browse-books-thumb.webp",
         caption: "Available Books Catalog & Search Filters"
       },
       {
-        url: "/images/bookloop/02-landing.png",
+        url: "/images/bookloop/02-landing.webp",
+        thumbnailUrl: "/images/bookloop/02-landing-thumb.webp",
         caption: "Landing Banner & Student Marketplace"
       },
       {
-        url: "/images/bookloop/03-add-book.png",
+        url: "/images/bookloop/03-add-book.webp",
+        thumbnailUrl: "/images/bookloop/03-add-book-thumb.webp",
         caption: "Host / Add New Book Listing Form"
       }
     ]
