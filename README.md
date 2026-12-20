@@ -203,6 +203,12 @@ npm run preview
 ```
 Serves the `dist/` build locally to verify production assets and routing.
 
+### 5. Contact Validation Tests
+```bash
+npm test
+```
+Runs the contact form validation tests with Node.js's built-in test runner, without additional dependencies.
+
 ---
 
 ## 🚀 Deployment Guide

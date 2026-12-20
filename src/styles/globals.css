@@ -133,7 +133,6 @@
 
 /* Mobile polish: compact rhythm, stable hero, and consistent cards */
 @media (max-width: 767px) {
-  html { scroll-padding-top: 76px; }
   body { min-width: 320px; }
   section { scroll-margin-top: 76px !important; }
 
@@ -311,6 +310,13 @@
   .btn-interactive:hover, .btn-gradient-border:hover {
     transform: none;
     box-shadow: none;
+  }
+}
+
+/* Only lock scrolling while the mobile dropdown is visible. */
+@media (max-width: 767.98px) {
+  body.mobile-menu-open {
+    overflow: hidden;
   }
 }
 

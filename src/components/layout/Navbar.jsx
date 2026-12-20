@@ -4,48 +4,49 @@ import { GithubIcon } from '../common/Icons';
 import { personalInfo } from '../../data/personal';
 import { navLinks } from '../../data/navigation';
 import { useActiveSection } from '../../hooks/useActiveSection';
-import { scrollToSection } from '../../utils/helpers';
 import Container from './Container';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const menuRef = useRef(null);
-  const { activeSection, setActiveSection, isScrolled, isClickingRef } = useActiveSection('home');
+  const menuToggleRef = useRef(null);
+  const { activeSection, setActiveSection, isScrolled } = useActiveSection('home');
 
-  // Lock body scroll when mobile dropdown is open
+  // A scoped class avoids overwriting the screenshot dialog's scroll lock.
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
+    if (!mobileMenuOpen) return undefined;
+    document.body.classList.add('mobile-menu-open');
+    return () => document.body.classList.remove('mobile-menu-open');
   }, [mobileMenuOpen]);
 
-  // Close the mobile menu with Escape for keyboard accessibility
+  // The mobile panel disappears at Tailwind's md breakpoint.
+  // Close its state as well, so resizing cannot leave the page locked.
+  useEffect(() => {
+    const desktopQuery = window.matchMedia('(min-width: 768px)');
+    const closeOnDesktop = (event) => {
+      if (event.matches) setMobileMenuOpen(false);
+    };
+    closeOnDesktop(desktopQuery);
+    desktopQuery.addEventListener('change', closeOnDesktop);
+    return () => desktopQuery.removeEventListener('change', closeOnDesktop);
+  }, []);
+
   useEffect(() => {
     if (!mobileMenuOpen) return undefined;
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') setMobileMenuOpen(false);
+      if (event.key === 'Escape' && !document.querySelector('dialog[open]')) {
+        setMobileMenuOpen(false);
+        menuToggleRef.current?.focus({ preventScroll: true });
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileMenuOpen]);
 
-  // Smooth scroll handler with exact offset compensation for fixed navbar
-  const handleNavClick = (e, targetId) => {
-    e.preventDefault();
+  // Keep normal link navigation: hashes, browser Back/Forward and new tabs work.
+  const handleNavClick = (event, targetId) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     setActiveSection(targetId);
     setMobileMenuOpen(false);
-
-    isClickingRef.current = true;
-    scrollToSection(targetId);
-
-    setTimeout(() => {
-      isClickingRef.current = false;
-    }, 700);
   };
 
   return (
@@ -82,6 +83,7 @@ export default function Navbar() {
                   key={link.id}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.id)}
+                  aria-current={isActive ? 'location' : undefined}
                   className={`px-3 py-1 text-xs font-mono rounded-lg transition-all duration-180 relative ${
                     isActive
                       ? 'text-[#F5F7FA] bg-[#151D28] border border-[#FF986B]/60 font-semibold shadow-sm'
@@ -122,6 +124,7 @@ export default function Navbar() {
 
           {/* Mobile Menu Toggle Button */}
           <button
+            ref={menuToggleRef}
             onClick={() => setMobileMenuOpen((open) => !open)}
             className={`mobile-menu-toggle md:hidden p-2 rounded-lg text-slate-300 hover:text-white bg-[#111823] border border-[#283342] hover:border-[#FF986B]/50 cursor-pointer ${mobileMenuOpen ? 'is-open' : ''}`}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -138,7 +141,6 @@ export default function Navbar() {
 
       {/* Animated mobile dropdown */}
       <div
-        ref={menuRef}
         id="mobile-navigation-panel"
         aria-hidden={!mobileMenuOpen}
         className={`mobile-navigation-panel md:hidden absolute top-full left-0 right-0 z-50 ${mobileMenuOpen ? 'is-open' : ''}`}
@@ -153,6 +155,7 @@ export default function Navbar() {
                   href={link.href}
                   tabIndex={mobileMenuOpen ? 0 : -1}
                   onClick={(e) => handleNavClick(e, link.id)}
+                  aria-current={isActive ? 'location' : undefined}
                   style={{ '--menu-item-index': index }}
                   className={`mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium ${
                     isActive

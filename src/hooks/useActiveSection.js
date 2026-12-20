@@ -1,22 +1,19 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { navLinks } from '../data/navigation';
 import { SCROLL_SPY_OFFSET } from '../utils/constants';
 
 /**
  * Custom hook to track the active section during scroll and detect if the header is scrolled.
  * @param {string} initialSection
- * @returns {{ activeSection: string, setActiveSection: Function, isScrolled: boolean, isClickingRef: React.MutableRefObject<boolean> }}
+ * @returns {{ activeSection: string, setActiveSection: Function, isScrolled: boolean }}
  */
 export function useActiveSection(initialSection = 'home') {
   const [activeSection, setActiveSection] = useState(initialSection);
   const [isScrolled, setIsScrolled] = useState(false);
-  const isClickingRef = useRef(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 15);
-
-      if (isClickingRef.current) return;
 
       const scrollPos = window.scrollY;
       const windowHeight = window.innerHeight;
@@ -51,11 +48,31 @@ export function useActiveSection(initialSection = 'home') {
       setActiveSection(currentSection);
     };
 
+    const handleHashChange = () => {
+      const link = navLinks.find(({ href }) => href === window.location.hash);
+      if (link) setActiveSection(link.id);
+      else handleScroll();
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('hashchange', handleHashChange);
     handleScroll();
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    // A direct #section URL may arrive before React mounts its target.
+    const initialLink = navLinks.find(({ href }) => href === window.location.hash);
+    const initialFrame = initialLink
+      ? requestAnimationFrame(() => {
+          document.getElementById(initialLink.id)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+          setActiveSection(initialLink.id);
+        })
+      : null;
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('hashchange', handleHashChange);
+      if (initialFrame !== null) cancelAnimationFrame(initialFrame);
+    };
   }, []);
 
-  return { activeSection, setActiveSection, isScrolled, isClickingRef };
+  return { activeSection, setActiveSection, isScrolled };
 }

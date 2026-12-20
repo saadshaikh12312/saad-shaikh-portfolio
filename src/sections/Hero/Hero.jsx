@@ -2,7 +2,6 @@ import React from 'react';
 import { ArrowRight, Mail, FileText } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, LeetCodeIcon } from '../../components/common/Icons';
 import { personalInfo } from '../../data/personal';
-import { scrollToSection } from '../../utils/helpers';
 import Container from '../../components/layout/Container';
 import Typewriter from './Typewriter';
 import ProfileVisual from './ProfileVisual';
@@ -10,11 +9,6 @@ import './Hero.css';
 
 export default function Hero() {
   const heroDescription = "I build practical full-stack web applications across both the MERN and Java ecosystems, focusing on dependable backend APIs, responsive web interfaces, and clean, problem-solving code.";
-
-  const handleScrollClick = (e, targetId) => {
-    e.preventDefault();
-    scrollToSection(targetId);
-  };
 
   return (
     <section id="home" className="relative pt-20 sm:pt-24 md:pt-28 pb-12 sm:pb-16 md:pb-20 overflow-hidden bg-[#0B1018]">
@@ -62,7 +56,6 @@ export default function Hero() {
               {/* Primary Call to Action: View My Work */}
               <a
                 href="#projects"
-                onClick={(e) => handleScrollClick(e, 'projects')}
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-[#0B1018] text-xs sm:text-sm font-mono font-semibold btn-interactive shadow-sm hover:shadow-[0_0_15px_rgba(240,83,53,0.35)]"
               >
                 <span>View My Work</span>
@@ -72,7 +65,6 @@ export default function Hero() {
               {/* Secondary Call to Action: Contact Me */}
               <a
                 href="#contact"
-                onClick={(e) => handleScrollClick(e, 'contact')}
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#111823] hover:bg-[#151D28] text-[#F5F7FA] border border-[#283342] hover:border-[#FF986B]/50 text-xs sm:text-sm font-mono font-semibold btn-interactive transition-colors"
               >
                 <Mail className="w-4 h-4 text-[#FF986B]" />

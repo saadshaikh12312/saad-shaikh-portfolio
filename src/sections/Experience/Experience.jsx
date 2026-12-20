@@ -18,8 +18,8 @@ export default function Experience() {
           className="max-w-3xl mb-6 sm:mb-12"
         />
 
-        {/* Compact Experience Card */}
-        <div className="max-w-4xl space-y-4 sm:space-y-5">
+        {/* Experience cards occupy the same content width as Projects. */}
+        <div className="w-full space-y-4 sm:space-y-5">
           {experienceData.map((exp, idx) => (
             <ExperienceCard key={idx} exp={exp} />
           ))}

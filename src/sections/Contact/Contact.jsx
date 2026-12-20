@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Mail, MapPin, Check, Copy, FileText } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../../components/common/Icons';
 import { personalInfo } from '../../data/personal';
 import { sendContactMessage } from '../../lib/emailjs';
+import { CONTACT_FIELD_LIMITS, validateContactForm } from '../../utils/contactValidation';
 import { CONTACT_COOLDOWN_MS, COPIED_TIMEOUT_MS, FORM_SUCCESS_TIMEOUT_MS } from '../../utils/constants';
 import Container from '../../components/layout/Container';
 import SectionWrapper from '../../components/layout/SectionWrapper';
@@ -15,57 +16,103 @@ export default function Contact() {
     subject: '',
     message: ''
   });
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState('idle');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [cooldown, setCooldown] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
+  const sendingRef = useRef(false);
+  const timerRefs = useRef({});
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(personalInfo.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), COPIED_TIMEOUT_MS);
+  useEffect(() => {
+    const timers = timerRefs.current;
+    return () => Object.values(timers).forEach(clearTimeout);
+  }, []);
+
+  const schedule = (name, callback, delay) => {
+    clearTimeout(timerRefs.current[name]);
+    timerRefs.current[name] = setTimeout(callback, delay);
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleCopyEmail = async () => {
+    if (copyStatus === 'copying') return;
+    clearTimeout(timerRefs.current.copy);
+    setCopyStatus('copying');
 
-    if (isSubmitting || cooldown) return;
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('Clipboard unavailable');
+      }
+      await navigator.clipboard.writeText(personalInfo.email);
+      setCopyStatus('success');
+      schedule('copy', () => setCopyStatus('idle'), COPIED_TIMEOUT_MS);
+    } catch {
+      setCopyStatus('error');
+    }
+  };
 
+  const handleFieldChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((previous) => ({ ...previous, [name]: value }));
+    setFieldErrors((previous) => ({ ...previous, [name]: undefined }));
+    setSubmitError('');
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (sendingRef.current || cooldown) return;
+
+    const { data, errors } = validateContactForm(formData);
+    setFieldErrors(errors);
+    setSubmitError('');
+
+    const firstInvalidField = Object.keys(errors)[0];
+    if (firstInvalidField) {
+      event.currentTarget.elements.namedItem(firstInvalidField)?.focus();
+      return;
+    }
+
+    sendingRef.current = true;
     setIsSubmitting(true);
 
     try {
-      await sendContactMessage({
-        name: formData.name,
-        email: formData.email,
-        subject: formData.subject,
-        message: formData.message,
-      });
-
+      await sendContactMessage(data);
       setIsSubmitted(true);
       setCooldown(true);
+      setFormData({ name: '', email: '', subject: '', message: '' });
 
-      setTimeout(() => {
-        setCooldown(false);
-      }, CONTACT_COOLDOWN_MS);
-
-      setFormData({
-        name: '',
-        email: '',
-        subject: '',
-        message: '',
-      });
-
-      setTimeout(() => {
-        setIsSubmitted(false);
-      }, FORM_SUCCESS_TIMEOUT_MS);
-
+      schedule('cooldown', () => setCooldown(false), CONTACT_COOLDOWN_MS);
+      schedule('success', () => setIsSubmitted(false), FORM_SUCCESS_TIMEOUT_MS);
     } catch (error) {
-      console.error('Email sending failed:', error);
-      alert('Failed to send message. Please try again.');
+      setSubmitError(
+        error?.status === 429
+          ? 'Too many messages. Please wait a few minutes before trying again.'
+          : 'Could not send your message. Please try again or use the direct email address.'
+      );
     } finally {
+      sendingRef.current = false;
       setIsSubmitting(false);
     }
   };
+
+  const fieldProps = (name) => ({
+    id: `contact-${name}`,
+    name,
+    required: true,
+    maxLength: CONTACT_FIELD_LIMITS[name],
+    disabled: isSubmitting,
+    value: formData[name],
+    onChange: handleFieldChange,
+    'aria-invalid': fieldErrors[name] ? true : undefined,
+    'aria-describedby': fieldErrors[name] ? `contact-${name}-error` : undefined,
+  });
+
+  const fieldError = (name) => fieldErrors[name] && (
+    <p id={`contact-${name}-error`} className="text-xs text-red-300" role="alert">
+      {fieldErrors[name]}
+    </p>
+  );
 
   return (
     <SectionWrapper id="contact">
@@ -102,12 +149,16 @@ export default function Contact() {
                   onClick={handleCopyEmail}
                   className="p-1.5 sm:p-2 rounded-lg bg-[#080c12] hover:bg-[#151c26] text-slate-300 hover:text-white border border-[#202833] hover:border-terracotta-500/40 transition-all cursor-pointer shrink-0 ml-2"
                   title="Copy email address"
-                  aria-label="Copy email address"
+                  aria-label={copyStatus === 'success' ? 'Email copied' : 'Copy email address'}
+                  disabled={copyStatus === 'copying'}
                   type="button"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copyStatus === 'success' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
               </div>
+              <p role="status" className={`text-xs font-sans empty:hidden ${copyStatus === 'error' ? 'text-red-300' : 'text-emerald-400'}`}>
+                {copyStatus === 'success' ? 'Email address copied.' : copyStatus === 'error' ? 'Could not copy. You can use the email link instead.' : ''}
+              </p>
 
               {/* Location Card */}
               <div className="p-2.5 sm:p-3.5 rounded-xl bg-[#11151c] border border-[#202833] flex items-center gap-2.5 sm:gap-3">
@@ -184,7 +235,7 @@ export default function Contact() {
             <div className="p-4 sm:p-7 rounded-2xl bg-[#11151c] border border-[#202833] shadow-xl relative">
 
               {isSubmitted ? (
-                <div className="py-8 sm:py-10 flex flex-col items-center justify-center text-center space-y-3">
+                <div role="status" className="py-8 sm:py-10 flex flex-col items-center justify-center text-center space-y-3">
                   <div className="w-10 h-10 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
                     <Check className="w-5 h-5" />
                   </div>
@@ -196,70 +247,79 @@ export default function Contact() {
                   </p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-3.5">
+                <form onSubmit={handleSubmit} noValidate aria-busy={isSubmitting} className="space-y-3 sm:space-y-3.5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
 
                     {/* Your Name */}
                     <div className="space-y-1">
-                      <label className="block text-[11px] font-mono text-slate-300 font-medium">
+                      <label htmlFor="contact-name" className="block text-[11px] font-mono text-slate-300 font-medium">
                         YOUR NAME <span className="text-terracotta-400">*</span>
                       </label>
                       <input
                         type="text"
-                        required
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        {...fieldProps('name')}
+                        autoComplete="name"
                         placeholder="Alex Henderson"
                         className="w-full px-3 py-2 sm:py-2.5 rounded-xl bg-[#080c12] border border-[#202833] text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500 transition-all font-sans"
                       />
+                      {fieldError('name')}
                     </div>
 
                     {/* Email Address */}
                     <div className="space-y-1">
-                      <label className="block text-[11px] font-mono text-slate-300 font-medium">
+                      <label htmlFor="contact-email" className="block text-[11px] font-mono text-slate-300 font-medium">
                         EMAIL ADDRESS <span className="text-terracotta-400">*</span>
                       </label>
                       <input
                         type="email"
-                        required
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        {...fieldProps('email')}
+                        autoComplete="email"
                         placeholder="alex@company.com"
                         className="w-full px-3 py-2 sm:py-2.5 rounded-xl bg-[#080c12] border border-[#202833] text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500 transition-all font-sans"
                       />
+                      {fieldError('email')}
                     </div>
 
                   </div>
 
                   {/* Subject */}
                   <div className="space-y-1">
-                    <label className="block text-[11px] font-mono text-slate-300 font-medium">
+                    <label htmlFor="contact-subject" className="block text-[11px] font-mono text-slate-300 font-medium">
                       SUBJECT <span className="text-terracotta-400">*</span>
                     </label>
                     <input
                       type="text"
-                      required
-                      value={formData.subject}
-                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      {...fieldProps('subject')}
                       placeholder="Discussing a potential web development opportunity..."
                       className="w-full px-3 py-2 sm:py-2.5 rounded-xl bg-[#080c12] border border-[#202833] text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500 transition-all font-sans"
                     />
+                    {fieldError('subject')}
                   </div>
 
                   {/* Message */}
                   <div className="space-y-1">
-                    <label className="block text-[11px] font-mono text-slate-300 font-medium">
+                    <label htmlFor="contact-message" className="block text-[11px] font-mono text-slate-300 font-medium">
                       MESSAGE <span className="text-terracotta-400">*</span>
                     </label>
                     <textarea
-                      required
                       rows={4}
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      {...fieldProps('message')}
                       placeholder="Hi Saad, I came across your portfolio and I'm interested in discussing an opportunity..."
                       className="w-full px-3 py-2 sm:py-2.5 rounded-xl bg-[#080c12] border border-[#202833] text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500 transition-all font-sans resize-none"
                     />
+                    {fieldError('message')}
                   </div>
+
+                  {submitError && (
+                    <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs sm:text-sm text-red-200">
+                      {submitError}
+                    </p>
+                  )}
+                  {cooldown && (
+                    <p role="status" className="text-xs text-slate-300">
+                      Please wait for the 5-minute cooldown before sending another message.
+                    </p>
+                  )}
 
                   {/* Submit Button */}
                   <button

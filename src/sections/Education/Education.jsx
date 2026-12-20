@@ -18,8 +18,8 @@ export default function Education() {
           className="max-w-3xl mb-6 sm:mb-12"
         />
 
-        {/* Compact Polished Academic Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 sm:gap-5 max-w-5xl">
+        {/* Full-width grid: two equal columns on desktop, stacked on mobile/tablet. */}
+        <div className="grid w-full grid-cols-1 lg:grid-cols-2 gap-3.5 sm:gap-5">
           {educationData.map((edu, idx) => (
             <EducationCard key={idx} edu={edu} />
           ))}
