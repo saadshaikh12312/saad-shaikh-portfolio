@@ -5,6 +5,7 @@ export const educationData = [
     university: "North Maharashtra University",
     location: "Dhule, Maharashtra, India",
     duration: "2023 – 2026",
+    completionStatus: "Completed",
     overallCgpa: "8.70",
     principalCgpa: "9.02",
     isPrimary: true

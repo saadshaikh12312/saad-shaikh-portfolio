@@ -32,23 +32,23 @@ export default function ProjectCard({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-start">
         
         {/* Left Column: Uniform 16:9 Viewport & Thumbnails */}
-        <div className="lg:col-span-5 flex flex-col space-y-2 w-full">
+        <div className="lg:col-span-5 min-w-0 flex flex-col space-y-2 w-full">
           
           {/* Consistent Window Frame (Fixed 16:9 Aspect Ratio) */}
           <div className="rounded-xl bg-[#080c12] border border-theme-border overflow-hidden shadow-lg relative w-full group/preview">
             
             {/* Window Header */}
             <div className="px-2.5 sm:px-3 py-1 sm:py-1.5 bg-[#141922] border-b border-theme-border flex items-center justify-between">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-red-500/80 inline-block" />
-                <span className="w-2 h-2 rounded-full bg-yellow-500/80 inline-block" />
-                <span className="w-2 h-2 rounded-full bg-green-500/80 inline-block" />
+              <div className="flex min-w-0 items-center gap-1.5">
+                <span className="w-2 h-2 shrink-0 rounded-full bg-red-500/80 inline-block" />
+                <span className="w-2 h-2 shrink-0 rounded-full bg-yellow-500/80 inline-block" />
+                <span className="w-2 h-2 shrink-0 rounded-full bg-green-500/80 inline-block" />
                 <span className="ml-1 text-[10px] sm:text-[11px] font-mono text-slate-400 truncate max-w-[130px] sm:max-w-[180px]">
                   {demoHostname}
                 </span>
               </div>
 
-              <div className="flex items-center gap-1.5 sm:gap-2">
+              <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                 <button
                   onClick={openScreenshot}
                   className="p-0.5 rounded text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
@@ -65,7 +65,7 @@ export default function ProjectCard({
             </div>
 
             {/* Main Screenshot Container: Exact 16:9 Aspect Ratio */}
-            <div className="relative aspect-[16/9] max-h-[220px] sm:max-h-none bg-[#070a0f] overflow-hidden flex items-center justify-center">
+            <div className="relative aspect-[16/9] bg-[#070a0f] overflow-hidden flex items-center justify-center">
               <button
                 type="button"
                 onClick={openScreenshot}
@@ -85,20 +85,20 @@ export default function ProjectCard({
               {/* Carousel Navigation Arrows */}
               <button
                 onClick={onPrevImage}
-                className="absolute left-1.5 sm:left-2 top-1/2 -translate-y-1/2 p-1 sm:p-1.5 rounded-full bg-black/75 backdrop-blur-md text-white border border-white/[0.15] opacity-90 sm:opacity-0 group-hover/preview:opacity-100 focus-visible:opacity-100 transition-all hover:bg-terracotta-500 hover:text-[#0B1018] cursor-pointer"
+                className="absolute left-1.5 sm:left-2 top-1/2 -translate-y-1/2 grid h-10 w-10 sm:h-9 sm:w-9 place-items-center rounded-full bg-black/75 backdrop-blur-md text-white border border-white/[0.15] opacity-90 hover:opacity-100 focus-visible:opacity-100 transition-all hover:bg-terracotta-500 hover:text-[#0B1018] cursor-pointer"
                 aria-label="Previous screenshot"
                 type="button"
               >
-                <ChevronLeft className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                <ChevronLeft className="w-4 h-4" />
               </button>
 
               <button
                 onClick={onNextImage}
-                className="absolute right-1.5 sm:right-2 top-1/2 -translate-y-1/2 p-1 sm:p-1.5 rounded-full bg-black/75 backdrop-blur-md text-white border border-white/[0.15] opacity-90 sm:opacity-0 group-hover/preview:opacity-100 focus-visible:opacity-100 transition-all hover:bg-terracotta-500 hover:text-[#0B1018] cursor-pointer"
+                className="absolute right-1.5 sm:right-2 top-1/2 -translate-y-1/2 grid h-10 w-10 sm:h-9 sm:w-9 place-items-center rounded-full bg-black/75 backdrop-blur-md text-white border border-white/[0.15] opacity-90 hover:opacity-100 focus-visible:opacity-100 transition-all hover:bg-terracotta-500 hover:text-[#0B1018] cursor-pointer"
                 aria-label="Next screenshot"
                 type="button"
               >
-                <ChevronRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                <ChevronRight className="w-4 h-4" />
               </button>
 
               {/* Bottom Caption Pill */}
@@ -132,7 +132,7 @@ export default function ProjectCard({
         </div>
 
         {/* Right Column: Project Details */}
-        <div className="lg:col-span-7 flex flex-col justify-between space-y-2.5 sm:space-y-4">
+        <div className="lg:col-span-7 min-w-0 flex flex-col justify-between space-y-2.5 sm:space-y-4">
           
           <div>
             {/* Category & Index Meta Header */}

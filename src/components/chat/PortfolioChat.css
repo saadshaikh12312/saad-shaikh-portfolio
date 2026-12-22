@@ -1,0 +1,55 @@
+.chat-launcher-tooltip {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 160ms ease, visibility 160ms;
+}
+
+.chat-launcher:focus-visible .chat-launcher-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  .chat-launcher:hover .chat-launcher-tooltip {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@keyframes chat-launcher-nudge {
+  0%, 68%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  75% {
+    transform: translateY(-3px) rotate(-9deg);
+  }
+  82% {
+    transform: translateY(-3px) rotate(9deg);
+  }
+  90% {
+    transform: translateY(0) rotate(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chat-launcher-icon {
+    animation: chat-launcher-nudge 5s ease-in-out infinite;
+  }
+}
+
+/* Give the conversation space to scroll when a phone is held in landscape. */
+@media (max-height: 480px) {
+  .portfolio-chat-shell[data-open="true"] {
+    bottom: max(0.5rem, env(safe-area-inset-bottom));
+    z-index: 60;
+  }
+
+  .portfolio-chat-shell .portfolio-chat-panel {
+    height: calc(100dvh - max(0.5rem, env(safe-area-inset-top)) - max(0.5rem, env(safe-area-inset-bottom)));
+  }
+
+  .portfolio-chat-panel .portfolio-chat-header,
+  .portfolio-chat-panel .portfolio-chat-composer {
+    padding-block: 0.5rem;
+  }
+}

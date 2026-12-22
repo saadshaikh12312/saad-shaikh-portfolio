@@ -10,6 +10,7 @@ import SectionWrapper from '../../components/layout/SectionWrapper';
 import SectionHeading from '../../components/common/SectionHeading';
 
 export default function Contact() {
+  const [emailUser, emailDomain] = personalInfo.email.split('@');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -139,15 +140,15 @@ export default function Contact() {
                   </div>
                   <div className="min-w-0">
                     <span className="text-[9px] sm:text-[10px] font-mono text-slate-400 block uppercase">DIRECT EMAIL</span>
-                    <a href={`mailto:${personalInfo.email}`} className="text-xs sm:text-sm font-mono text-white font-medium hover:text-terracotta-400 transition-colors truncate block">
-                      {personalInfo.email}
+                    <a href={`mailto:${personalInfo.email}`} className="text-xs sm:text-sm font-mono text-white font-medium hover:text-terracotta-400 transition-colors [overflow-wrap:anywhere] block">
+                      {emailUser}@<wbr />{emailDomain}
                     </a>
                   </div>
                 </div>
 
                 <button
                   onClick={handleCopyEmail}
-                  className="p-1.5 sm:p-2 rounded-lg bg-[#080c12] hover:bg-surface-hover text-slate-300 hover:text-white border border-theme-border hover:border-terracotta-500/40 transition-all cursor-pointer shrink-0 ml-2"
+                  className="grid h-10 w-10 place-items-center rounded-lg bg-[#080c12] hover:bg-surface-hover text-slate-300 hover:text-white border border-theme-border hover:border-terracotta-500/40 transition-all cursor-pointer shrink-0 ml-2"
                   title="Copy email address"
                   aria-label={copyStatus === 'success' ? 'Email copied' : 'Copy email address'}
                   disabled={copyStatus === 'copying'}
@@ -181,7 +182,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <span className="text-[9px] sm:text-[10px] font-mono text-slate-400 block uppercase">RESUME</span>
-                    <span className="text-xs sm:text-sm font-sans text-white font-medium break-all">
+                    <span className="text-xs sm:text-sm font-sans text-white font-medium [overflow-wrap:anywhere]">
                       {personalInfo.downloadResumeName}
                     </span>
                   </div>
@@ -190,7 +191,7 @@ export default function Contact() {
                 <a
                   href={personalInfo.resumeUrl}
                   download={personalInfo.downloadResumeName}
-                  className="px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-200 hover:text-white btn-outline shrink-0 ml-2"
+                  className="flex min-h-10 items-center px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-200 hover:text-white btn-outline shrink-0 ml-2"
                 >
                   Download
                 </a>
@@ -201,30 +202,30 @@ export default function Contact() {
             <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5 pt-0.5">
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-[#0B1018] text-xs font-mono font-semibold btn-interactive shadow-sm"
+                className="flex min-h-11 items-center justify-center gap-1 px-1.5 sm:gap-1.5 sm:px-3 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-[#0B1018] text-xs font-mono font-semibold btn-interactive shadow-sm"
               >
-                <Mail className="w-3.5 h-3.5" />
-                <span className="truncate">Email</span>
+                <Mail className="w-3.5 h-3.5 shrink-0" />
+                <span>Email</span>
               </a>
 
               <a
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-theme-card hover:bg-surface-hover border border-theme-border hover:border-terracotta-500/40 text-xs font-mono text-slate-200 hover:text-white btn-interactive"
+                className="flex min-h-11 items-center justify-center gap-1 px-1 sm:gap-1.5 sm:px-3 py-2 rounded-xl bg-theme-card hover:bg-surface-hover border border-theme-border hover:border-terracotta-500/40 text-xs font-mono text-slate-200 hover:text-white btn-interactive"
               >
-                <LinkedinIcon className="w-3.5 h-3.5" />
-                <span className="truncate">LinkedIn</span>
+                <LinkedinIcon className="w-3.5 h-3.5 shrink-0" />
+                <span>LinkedIn</span>
               </a>
 
               <a
                 href={personalInfo.github}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-theme-card hover:bg-surface-hover border border-theme-border hover:border-terracotta-500/40 text-xs font-mono text-slate-200 hover:text-white btn-interactive"
+                className="flex min-h-11 items-center justify-center gap-1 px-1.5 sm:gap-1.5 sm:px-3 py-2 rounded-xl bg-theme-card hover:bg-surface-hover border border-theme-border hover:border-terracotta-500/40 text-xs font-mono text-slate-200 hover:text-white btn-interactive"
               >
-                <GithubIcon className="w-3.5 h-3.5" />
-                <span className="truncate">GitHub</span>
+                <GithubIcon className="w-3.5 h-3.5 shrink-0" />
+                <span>GitHub</span>
               </a>
             </div>
 
@@ -260,7 +261,7 @@ export default function Contact() {
                         {...fieldProps('name')}
                         autoComplete="name"
                         placeholder="Alex Henderson"
-                        className="w-full px-3 py-2 sm:py-2.5 rounded-xl bg-[#080c12] border border-theme-border text-sm text-white placeholder-slate-400 focus:outline-none focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500 transition-all font-sans"
+                        className="w-full px-3 py-2 sm:py-2.5 rounded-xl bg-[#080c12] border border-theme-border text-base sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500 transition-all font-sans"
                       />
                       {fieldError('name')}
                     </div>
@@ -275,7 +276,7 @@ export default function Contact() {
                         {...fieldProps('email')}
                         autoComplete="email"
                         placeholder="alex@company.com"
-                        className="w-full px-3 py-2 sm:py-2.5 rounded-xl bg-[#080c12] border border-theme-border text-sm text-white placeholder-slate-400 focus:outline-none focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500 transition-all font-sans"
+                        className="w-full px-3 py-2 sm:py-2.5 rounded-xl bg-[#080c12] border border-theme-border text-base sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500 transition-all font-sans"
                       />
                       {fieldError('email')}
                     </div>
@@ -291,7 +292,7 @@ export default function Contact() {
                       type="text"
                       {...fieldProps('subject')}
                       placeholder="Discussing a potential web development opportunity..."
-                      className="w-full px-3 py-2 sm:py-2.5 rounded-xl bg-[#080c12] border border-theme-border text-sm text-white placeholder-slate-400 focus:outline-none focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500 transition-all font-sans"
+                      className="w-full px-3 py-2 sm:py-2.5 rounded-xl bg-[#080c12] border border-theme-border text-base sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500 transition-all font-sans"
                     />
                     {fieldError('subject')}
                   </div>
@@ -305,7 +306,7 @@ export default function Contact() {
                       rows={4}
                       {...fieldProps('message')}
                       placeholder="Hi Saad, I came across your portfolio and I'm interested in discussing an opportunity..."
-                      className="w-full px-3 py-2 sm:py-2.5 rounded-xl bg-[#080c12] border border-theme-border text-sm text-white placeholder-slate-400 focus:outline-none focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500 transition-all font-sans resize-none"
+                      className="w-full px-3 py-2 sm:py-2.5 rounded-xl bg-[#080c12] border border-theme-border text-base sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500 transition-all font-sans resize-none"
                     />
                     {fieldError('message')}
                   </div>

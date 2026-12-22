@@ -3,21 +3,15 @@ import { personalInfo } from '../../data/personal';
 
 export default function ProfileVisual() {
   return (
-    <div className="relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[420px] mx-auto flex flex-col items-center select-none">
+    <div className="profile-visual relative w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[420px] mx-auto flex flex-col items-center select-none">
       
       {/* Main Composition Frame */}
-      <div className="relative w-full flex items-center justify-center py-4">
-        
-        {/* Subtle, restrained single orbit line around portrait */}
-        <div 
-          className="absolute w-[290px] h-[290px] sm:w-[330px] sm:h-[330px] lg:w-[360px] lg:h-[360px] rounded-full border border-theme-border/60 pointer-events-none"
-          aria-hidden="true"
-        />
+      <div className="profile-visual-frame relative w-full flex items-center justify-center py-1.5 sm:py-2">
 
         {/* Floating Technology Badges with their native colors & compact dark cards */}
         {/* 1. Java Tag (Top Left) */}
         <div 
-          className="absolute top-1 sm:top-2 left-0 sm:left-1 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-theme-card border border-theme-border text-[11px] sm:text-xs font-mono font-medium text-[#F5F7FA] shadow-md"
+          className="absolute top-4 left-0 sm:left-1 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-theme-card border border-theme-border text-[11px] sm:text-xs font-mono font-medium text-[#F5F7FA] shadow-md"
         >
           <span className="w-2 h-2 rounded-full bg-[#EA2D2E]" />
           <span>Java</span>
@@ -25,7 +19,7 @@ export default function ProfileVisual() {
 
         {/* 2. React Tag (Top Right) */}
         <div 
-          className="absolute top-2 sm:top-4 right-0 sm:right-1 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-theme-card border border-theme-border text-[11px] sm:text-xs font-mono font-medium text-[#F5F7FA] shadow-md"
+          className="absolute top-4 right-0 sm:right-1 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-theme-card border border-theme-border text-[11px] sm:text-xs font-mono font-medium text-[#F5F7FA] shadow-md"
         >
           <span className="w-2 h-2 rounded-full bg-[#00D8FE]" />
           <span>React</span>
@@ -47,33 +41,35 @@ export default function ProfileVisual() {
           <span>MongoDB</span>
         </div>
 
-        {/* Circular Profile Photo with soft peach border */}
-        <div className="relative w-[210px] h-[210px] sm:w-[270px] sm:h-[270px] lg:w-[320px] lg:h-[320px] xl:w-[340px] xl:h-[340px] shrink-0 rounded-full border-[3.5px] border-[#FFB58F] bg-theme-secondary p-[2px] shadow-sm flex items-center justify-center">
-          <div className="relative w-full h-full rounded-full overflow-hidden bg-theme-secondary">
-            <picture className="w-full h-full block rounded-full overflow-hidden">
-              <source 
-                srcSet={`${personalInfo.profilePhotoMobile} 400w, ${personalInfo.profilePhoto} 800w`} 
-                sizes="(max-width: 640px) 210px, (max-width: 1024px) 270px, 340px"
-                type="image/webp" 
-              />
-              <img 
-                src={personalInfo.profilePhotoFallback} 
-                alt={`${personalInfo.name}, ${personalInfo.role}`}
-                width="360" 
-                height="360" 
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-                className="w-full h-full rounded-full object-cover object-center"
-              />
-            </picture>
+        {/* The orbit reserves its full height in the layout and keeps the photo circular. */}
+        <div className="profile-visual-orbit grid w-full max-w-[290px] sm:max-w-[330px] lg:max-w-[360px] aspect-square place-items-center rounded-full border border-theme-border/60">
+          <div className="profile-visual-photo relative aspect-square w-[calc(100%-2.5rem)] max-w-[210px] sm:max-w-[270px] lg:w-[calc(100%-1.5rem)] lg:max-w-[320px] xl:w-[calc(100%-1rem)] xl:max-w-[340px] rounded-full border-[3.5px] border-[#FFB58F] bg-theme-secondary p-[2px] shadow-sm flex items-center justify-center">
+            <div className="relative w-full h-full rounded-full overflow-hidden bg-theme-secondary">
+              <picture className="w-full h-full block rounded-full overflow-hidden">
+                <source
+                  srcSet={`${personalInfo.profilePhotoMobile} 400w, ${personalInfo.profilePhoto} 800w`}
+                  sizes="(max-width: 639px) 210px, (max-width: 1023px) 270px, (max-width: 1279px) 320px, 340px"
+                  type="image/webp"
+                />
+                <img
+                  src={personalInfo.profilePhotoFallback}
+                  alt={`${personalInfo.name}, ${personalInfo.role}`}
+                  width="360"
+                  height="360"
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                  className="w-full h-full rounded-full object-cover object-center"
+                />
+              </picture>
+            </div>
           </div>
         </div>
 
       </div>
 
       {/* Compact Profile Information Card below portrait */}
-      <div className="w-full max-w-[310px] sm:max-w-[330px] px-4 py-3 rounded-2xl bg-theme-card border border-theme-border flex items-center justify-between gap-3 shadow-sm mt-3">
+      <div className="profile-visual-card w-full max-w-[310px] sm:max-w-[330px] px-3 sm:px-4 py-3 rounded-2xl bg-theme-card border border-theme-border flex items-center justify-between gap-2 sm:gap-3 shadow-sm mt-3">
         <div>
           <div className="text-sm font-semibold text-[#F5F7FA] font-sans">
             {personalInfo.name}
