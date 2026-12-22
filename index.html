@@ -24,6 +24,150 @@
   <meta name="theme-color" content="#0a0e14" />
   <meta name="color-scheme" content="dark" />
 
+  <!-- First-visit loading screen. Its critical styles are available before the app bundle. -->
+  <script>
+    (() => {
+      try {
+        if (sessionStorage.getItem('portfolio-intro-seen')) return;
+        sessionStorage.setItem('portfolio-intro-seen', '1');
+      } catch {
+        return;
+      }
+
+      const root = document.documentElement;
+      root.setAttribute('data-portfolio-loading', '');
+
+      // Release the overlay even if the app fails to initialize.
+      const fallback = window.setTimeout(finish, 10000);
+      function finish() {
+        root.removeAttribute('data-portfolio-loading');
+        window.clearTimeout(fallback);
+      }
+
+      document.addEventListener('portfolio:ready', finish, { once: true });
+    })();
+  </script>
+  <style>
+    #portfolio-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      display: grid;
+      place-items: center;
+      box-sizing: border-box;
+      padding: 1rem;
+      background: radial-gradient(ellipse at center, #241d22 0%, #111722 44%, #0b1018 80%);
+      color: #f5f7fa;
+      font-family: system-ui, sans-serif;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 340ms cubic-bezier(.22, 1, .36, 1), visibility 340ms step-end;
+    }
+
+    html[data-portfolio-loading] #portfolio-loader {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: none;
+    }
+
+    .portfolio-loader-content {
+      display: grid;
+      justify-items: center;
+      gap: clamp(.7rem, 3vh, 1.25rem);
+      width: min(100%, 20rem);
+      text-align: center;
+    }
+
+    .portfolio-loader-mark {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: clamp(4rem, min(24vw, 23vh), 7rem);
+      aspect-ratio: 1;
+      box-sizing: border-box;
+      border: 1px solid #ed9b79;
+      border-radius: 27%;
+      background: linear-gradient(150deg, #26232a, #111823 75%);
+      box-shadow: 0 0 2rem #ff986b24, inset 0 1px 0 #ffffff19;
+      color: #ffb58f;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: clamp(1.8rem, min(10vw, 10vh), 3.2rem);
+      font-weight: 700;
+      letter-spacing: -.09em;
+      line-height: 1;
+      animation: portfolio-mark-glow 1.55s ease-in-out infinite alternate;
+      animation-play-state: paused;
+    }
+
+    .portfolio-loader-mark::before {
+      content: '';
+      position: absolute;
+      inset: -.45rem;
+      border: 1px solid #ff986b26;
+      border-radius: 31%;
+    }
+
+    .portfolio-loader-name {
+      margin: 0;
+      font-size: clamp(1.15rem, 5vw, 1.5rem);
+      font-weight: 650;
+      letter-spacing: -.025em;
+      line-height: 1.2;
+    }
+
+    .portfolio-loader-progress {
+      display: grid;
+      justify-items: center;
+      gap: .6rem;
+      color: #aab6c6;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: .72rem;
+      line-height: 1.4;
+    }
+
+    .portfolio-loader-track {
+      width: clamp(5rem, 26vw, 8rem);
+      height: 3px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #2a303b;
+    }
+
+    .portfolio-loader-track::after {
+      display: block;
+      content: '';
+      width: 48%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ff986b, #ffcfb3);
+      animation: portfolio-loading-progress 950ms ease-in-out infinite alternate;
+      animation-play-state: paused;
+    }
+
+    html[data-portfolio-loading] .portfolio-loader-mark,
+    html[data-portfolio-loading] .portfolio-loader-track::after {
+      animation-play-state: running;
+    }
+
+    @keyframes portfolio-mark-glow {
+      from { box-shadow: 0 0 1.2rem #ff986b12, inset 0 1px 0 #ffffff19; }
+      to { box-shadow: 0 0 2.75rem #ff986b39, inset 0 1px 0 #ffffff19; }
+    }
+
+    @keyframes portfolio-loading-progress {
+      from { transform: translateX(0); }
+      to { transform: translateX(108%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #portfolio-loader { transition: none; }
+      .portfolio-loader-mark,
+      .portfolio-loader-track::after { animation: none; }
+    }
+  </style>
+
   <!-- Canonical URL -->
   <link
     rel="canonical"
@@ -206,6 +350,16 @@
 <body
   class="bg-[#0a0e14] text-slate-100 font-sans antialiased selection:bg-[#FF986B] selection:text-[#0B1018] min-h-screen overflow-x-hidden"
 >
+  <div id="portfolio-loader" role="status">
+    <div class="portfolio-loader-content">
+      <div class="portfolio-loader-mark" aria-hidden="true">SS</div>
+      <p class="portfolio-loader-name">Saad Shaikh</p>
+      <div class="portfolio-loader-progress">
+        <div class="portfolio-loader-track" aria-hidden="true"></div>
+        <span>Loading portfolio</span>
+      </div>
+    </div>
+  </div>
   <div id="root"></div>
 
   <script type="module" src="/src/app/main.jsx"></script>
