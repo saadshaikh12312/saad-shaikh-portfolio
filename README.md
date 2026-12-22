@@ -223,6 +223,8 @@ The function sends selected public facts from `src/data` to Gemini 3.5 Flash-Lit
 It asks Gemini to answer from those facts and sends visitors to the Contact section
 for direct contact details. Netlify is configured to allow six requests per minute
 per IP and domain. Google also applies project-level quotas.
+Netlify's edge rate-limit enforcement can take up to ten seconds after a client
+crosses the configured threshold.
 
 For local development, set `PORTFOLIO_GEMINI_API_KEY` in an ignored `.env` or `.env.local`
 file using an API key from a free-tier Gemini project, then run `npm run dev`.
