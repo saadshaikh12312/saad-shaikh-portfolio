@@ -106,7 +106,7 @@ saad-shaikh-portfolio/
 │   │   └── animations.css                   # Keyframe animations and reduced-motion rules
 │   │
 │   └── lib/                                 # Third-party service clients
-│       └── emailjs.js                       # Encapsulated EmailJS SDK setup and message dispatch
+│       └── contactApi.js                    # Client for the server-side contact endpoint
 │
 ├── .env.example                             # Template for required environment variables
 ├── .gitignore                               # Standard Git ignore rules
@@ -131,7 +131,7 @@ saad-shaikh-portfolio/
 | **Styling** | [Tailwind CSS](https://tailwindcss.com/) | `^3.4.11` | Utility-first CSS framework with customized design tokens |
 | **Post-Processing** | [PostCSS](https://postcss.org/) & [Autoprefixer](https://github.com/postcss/autoprefixer) | `^8.4.47` / `^10.4.20` | CSS transformation and cross-browser vendor prefixing |
 | **Icons** | [Lucide React](https://lucide.dev/) | `^1.16.0` | Minimalist SVG icons for UI actions, tech tags, and controls |
-| **Form Service** | [@emailjs/browser](https://www.emailjs.com/) | `^4.4.1` | Client-side email dispatch with rate-limiting support |
+| **Form Service** | [EmailJS](https://www.emailjs.com/) | REST API | Server-side email dispatch via Netlify Functions |
 | **Typography** | [Google Fonts](https://fonts.google.com/) | CDN | `Plus Jakarta Sans` (Body & Headings) and `JetBrains Mono` (Code & Meta) |
 
 ---
@@ -158,16 +158,26 @@ The portfolio adheres to a charcoal foundation with soft coral-orange accents:
 
 ## ⚙️ Environment Variables
 
-The contact form uses EmailJS for serverless email dispatch. Create a `.env` file in the project root:
+The contact form sends messages through the Netlify Function at `POST /api/contact`. Configure the following server-side variables in an ignored `.env` file for local development and in Netlify's Functions environment for production:
 
 ```env
-# EmailJS Configuration
-VITE_EMAILJS_SERVICE_ID=your_emailjs_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_emailjs_template_id
-VITE_EMAILJS_PUBLIC_KEY=your_emailjs_public_key
+# EmailJS server-side configuration
+PORTFOLIO_EMAILJS_SERVICE_ID=your_emailjs_service_id
+PORTFOLIO_EMAILJS_TEMPLATE_ID=your_emailjs_template_id
+PORTFOLIO_EMAILJS_PUBLIC_KEY=your_emailjs_public_key
+PORTFOLIO_EMAILJS_PRIVATE_KEY=your_emailjs_private_key
 ```
 
 A reference template is provided in [.env.example](file:///.env.example).
+
+### Contact API migration
+
+1. Copy the existing service ID, template ID, and public key into the new server-side variables. Obtain the private key from your EmailJS account.
+2. In EmailJS **Account > Security**, temporarily choose **Hybrid** API access while verifying a deployment preview. This keeps the existing live browser form available during migration.
+3. Configure the four variables on Netlify for production and deploy previews. They must be available to Functions, without the `VITE_` prefix.
+4. After verifying the new contact endpoint and publishing the updated portfolio, change EmailJS API access to **Server-side**. This prevents direct browser submissions to EmailJS. Remove the old `VITE_EMAILJS_*` variables when the migration is verified.
+
+Netlify limits contact requests to two per 180 seconds per IP and domain. The form also retains its five-minute browser cooldown. The same field validation runs in the browser and the server, and provider errors are handled without disclosing credentials.
 
 ---
 
@@ -206,7 +216,7 @@ Serves the `dist/` build locally to verify production assets and routing.
 ```bash
 npm test
 ```
-Runs the contact form validation tests with Node.js's built-in test runner, without additional dependencies.
+Runs the contact validation, contact API, chatbot, and project-image tests with Node.js's built-in test runner.
 
 ---
 
@@ -274,7 +284,7 @@ This project includes a [netlify.toml](file:///netlify.toml) configured for cont
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 ```
-Pushing to the designated production branch triggers an automatic build on Netlify. Environment variables (`VITE_EMAILJS_*`) should be configured in **Site configuration > Environment variables**.
+Pushing to the designated production branch triggers an automatic build on Netlify. Server-side environment variables (`PORTFOLIO_EMAILJS_*` and `PORTFOLIO_GEMINI_API_KEY`) should be configured in **Site configuration > Environment variables**.
 
 The portfolio uses hash navigation. Unrecognized paths return the custom `404.html` instead of rewriting every path to the portfolio.
 

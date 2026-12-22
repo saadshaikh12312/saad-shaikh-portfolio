@@ -2,12 +2,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Mail, MapPin, Check, Copy, FileText } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../../components/common/Icons';
 import { personalInfo } from '../../data/personal';
-import { sendContactMessage } from '../../lib/emailjs';
+import { sendContactMessage } from '../../lib/contactApi';
 import { CONTACT_FIELD_LIMITS, validateContactForm } from '../../utils/contactValidation';
 import { CONTACT_COOLDOWN_MS, COPIED_TIMEOUT_MS, FORM_SUCCESS_TIMEOUT_MS } from '../../utils/constants';
 import Container from '../../components/layout/Container';
 import SectionWrapper from '../../components/layout/SectionWrapper';
 import SectionHeading from '../../components/common/SectionHeading';
+
+const COOLDOWN_STORAGE_KEY = 'portfolio-contact-cooldown-until';
 
 export default function Contact() {
   const [emailUser, emailDomain] = personalInfo.email.split('@');
@@ -28,8 +30,17 @@ export default function Contact() {
   const timerRefs = useRef({});
 
   useEffect(() => {
-    setFormReady(true);
     const timers = timerRefs.current;
+    try {
+      const remaining = Math.min(CONTACT_COOLDOWN_MS, Number(localStorage.getItem(COOLDOWN_STORAGE_KEY)) - Date.now());
+      if (remaining > 0) {
+        setCooldown(true);
+        timers.cooldown = setTimeout(() => setCooldown(false), remaining);
+      }
+    } catch {
+      // The server still rate-limits requests when browser storage is unavailable.
+    }
+    setFormReady(true);
     return () => Object.values(timers).forEach(clearTimeout);
   }, []);
 
@@ -64,7 +75,7 @@ export default function Contact() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (sendingRef.current || cooldown) return;
+    if (!formReady || sendingRef.current || cooldown) return;
 
     const { data, errors } = validateContactForm(formData);
     setFieldErrors(errors);
@@ -76,13 +87,19 @@ export default function Contact() {
       return;
     }
 
+    const website = event.currentTarget.elements.namedItem('website')?.value ?? '';
     sendingRef.current = true;
     setIsSubmitting(true);
 
     try {
-      await sendContactMessage(data);
+      await sendContactMessage(data, website);
       setIsSubmitted(true);
       setCooldown(true);
+      try {
+        localStorage.setItem(COOLDOWN_STORAGE_KEY, String(Date.now() + CONTACT_COOLDOWN_MS));
+      } catch {
+        // The in-memory cooldown still applies for this visit.
+      }
       setFormData({ name: '', email: '', subject: '', message: '' });
 
       schedule('cooldown', () => setCooldown(false), CONTACT_COOLDOWN_MS);
@@ -251,6 +268,10 @@ export default function Contact() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate aria-busy={isSubmitting} className="space-y-3 sm:space-y-3.5">
+                  <div hidden aria-hidden="true">
+                    <label htmlFor="contact-website">Leave this field empty</label>
+                    <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
 
                     {/* Your Name */}
