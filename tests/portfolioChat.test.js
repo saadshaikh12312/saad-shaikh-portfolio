@@ -71,6 +71,7 @@ test('chat sends selected public facts and valid history through the Gemini SDK'
   const instruction = JSON.stringify(body.systemInstruction);
   assert.match(instruction, /Wonderlust.*Mapbox/);
   assert.match(instruction, /Computer Science graduate/);
+  assert.match(instruction, /B\.Sc\. Computer Science.*completionStatus.*Completed/);
   assert.equal(instruction.includes(personalInfo.email), false);
   assert.equal(JSON.stringify(body).includes('local-test-key'), false);
 });
