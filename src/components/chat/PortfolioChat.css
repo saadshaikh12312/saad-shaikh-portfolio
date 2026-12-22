@@ -53,3 +53,36 @@
     padding-block: 0.5rem;
   }
 }
+
+/* Public Netlify pages inject a fixed 64px-high badge in the bottom-right corner. */
+body:has(> #nl-badge-frame) .portfolio-chat-shell {
+  --chat-bottom: max(76px, calc(env(safe-area-inset-bottom) + 1rem));
+  bottom: var(--chat-bottom);
+}
+
+body:has(> #nl-badge-frame) .portfolio-chat-panel {
+  height: min(39rem, calc(100dvh - var(--chat-bottom) - 5rem));
+}
+
+/* Keep the footer's final links accessible above both fixed controls. */
+body:has(> #nl-badge-frame) footer {
+  padding-bottom: max(9.5rem, calc(env(safe-area-inset-bottom) + 8.5rem));
+}
+
+@media (max-height: 480px) {
+  body:has(> #nl-badge-frame) .portfolio-chat-panel {
+    height: calc(100dvh - var(--chat-bottom) - max(0.5rem, env(safe-area-inset-top)));
+  }
+}
+
+@media (max-height: 480px) and (min-width: 520px) {
+  /* In landscape, place the chat next to the badge to preserve conversation height. */
+  body:has(> #nl-badge-frame) .portfolio-chat-shell {
+    --chat-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    right: max(210px, env(safe-area-inset-right));
+  }
+
+  body:has(> #nl-badge-frame) .portfolio-chat-panel {
+    width: min(25rem, calc(100vw - 222px));
+  }
+}
