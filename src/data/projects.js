@@ -1,100 +1,8 @@
 export const projectsData = [
-  {
-    id: "wonderlust",
-    number: "01",
-    badge: "Featured Project",
-    category: "Node.js Full-Stack / MVC",
-    subtitle: "Travel & Accommodation Listing Platform",
-    title: "Wonderlust",
-    shortDescription: "A full-stack travel listing platform inspired by Airbnb for discovering, creating, reviewing, and managing accommodation listings.",
-    fullDescription: "Developed a full-stack travel listing platform inspired by Airbnb that allows users to explore, create, update, and manage accommodation listings. Implemented secure authentication and authorization with Passport.js, ownership-based access control, listing and review management, search functionality, location autocomplete, and interactive maps using Mapbox. Integrated Cloudinary for image upload and management, MongoDB and Mongoose for data storage and schema design, and Joi for server-side validation. Built using an MVC architecture with a responsive EJS and Bootstrap interface.",
-    languages: ["JavaScript", "HTML", "CSS"],
-    implementationDetails: [
-      "Express routes, controllers, Mongoose models and EJS views form the MVC application; vanilla JavaScript and CSS support the browser interface.",
-      "Mapbox autocomplete and geocoding produce GeoJSON coordinates for listing maps with markers.",
-      "Passport handles user authentication with MongoDB-backed sessions. Listing owners and review authors have separate authorization checks.",
-      "Listing image files are stored in Cloudinary and their metadata is stored in MongoDB. Joi and centralized error handling validate incoming data."
-    ],
-    keyCapabilities: [
-      "Accommodation listing discovery & category filtering",
-      "Listing creation, editing, and deletion with ownership control",
-      "Authentication and authorization with Passport.js",
-      "Interactive Mapbox geolocation & location autocomplete",
-      "Review and 5-star rating system with Cloudinary image management",
-      "MongoDB persistence with Joi server-side validation"
-    ],
-    techStack: [
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "Mongoose",
-      "EJS",
-      "Bootstrap 5",
-      "JavaScript",
-      "Passport.js",
-      "Joi",
-      "Cloudinary",
-      "Multer",
-      "Mapbox",
-      "Express Session",
-      "Connect-Mongo"
-    ],
-    githubUrl: "https://github.com/saadshaikh12312/Wonderlust",
-    liveDemoUrl: "https://wonderlust-rqhl.onrender.com/listings",
-    images: [
-      {
-        url: "/images/wonderlust/01-home-explore.webp",
-        previewUrl: "/images/wonderlust/01-home-explore-preview.webp",
-        thumbnailUrl: "/images/wonderlust/01-home-explore-thumb.webp",
-        caption: "Explore Listings & Category Filter Bar"
-      },
-      {
-        url: "/images/wonderlust/02-listing-details.webp",
-        previewUrl: "/images/wonderlust/02-listing-details-preview.webp",
-        thumbnailUrl: "/images/wonderlust/02-listing-details-thumb.webp",
-        caption: "Accommodation Details & Pricing View"
-      },
-      {
-        url: "/images/wonderlust/03-mapbox.webp",
-        previewUrl: "/images/wonderlust/03-mapbox-preview.webp",
-        thumbnailUrl: "/images/wonderlust/03-mapbox-thumb.webp",
-        caption: "Interactive Mapbox Geolocation"
-      },
-      {
-        url: "/images/wonderlust/04-add-listing.webp",
-        previewUrl: "/images/wonderlust/04-add-listing-preview.webp",
-        thumbnailUrl: "/images/wonderlust/04-add-listing-thumb.webp",
-        caption: "Add New Listing Creation Form"
-      },
-      {
-        url: "/images/wonderlust/05-update-listing.webp",
-        previewUrl: "/images/wonderlust/05-update-listing-preview.webp",
-        thumbnailUrl: "/images/wonderlust/05-update-listing-thumb.webp",
-        caption: "Update / Edit Existing Listing"
-      },
-      {
-        url: "/images/wonderlust/06-signup.webp",
-        previewUrl: "/images/wonderlust/06-signup-preview.webp",
-        thumbnailUrl: "/images/wonderlust/06-signup-thumb.webp",
-        caption: "User Account Registration"
-      },
-      {
-        url: "/images/wonderlust/07-login.webp",
-        previewUrl: "/images/wonderlust/07-login-preview.webp",
-        thumbnailUrl: "/images/wonderlust/07-login-thumb.webp",
-        caption: "User Authentication Login"
-      },
-      {
-        url: "/images/wonderlust/08-reviews.webp",
-        previewUrl: "/images/wonderlust/08-reviews-preview.webp",
-        thumbnailUrl: "/images/wonderlust/08-reviews-thumb.webp",
-        caption: "Review & 5-Star Rating Subsystem"
-      }
-    ]
-  },
+
   {
     id: "bookloop",
-    number: "02",
+    number: "01",
     badge: "Featured Project",
     category: "Node.js Full-Stack / MVC",
     subtitle: "Student Textbook Exchange Platform",
@@ -208,7 +116,100 @@ export const projectsData = [
         caption: "Edit Existing Book Details"
       }
     ]
-  }
+  },
+  {
+    id: "wonderlust",
+    number: "02",
+    badge: "Featured Project",
+    category: "Node.js Full-Stack / MVC",
+    subtitle: "Travel & Accommodation Listing Platform",
+    title: "Wonderlust",
+    shortDescription: "A full-stack travel listing platform inspired by Airbnb for discovering, creating, reviewing, and managing accommodation listings.",
+    fullDescription: "Developed a full-stack travel listing platform inspired by Airbnb that allows users to explore, create, update, and manage accommodation listings. Implemented secure authentication and authorization with Passport.js, ownership-based access control, listing and review management, search functionality, location autocomplete, and interactive maps using Mapbox. Integrated Cloudinary for image upload and management, MongoDB and Mongoose for data storage and schema design, and Joi for server-side validation. Built using an MVC architecture with a responsive EJS and Bootstrap interface.",
+    languages: ["JavaScript", "HTML", "CSS"],
+    implementationDetails: [
+      "Express routes, controllers, Mongoose models and EJS views form the MVC application; vanilla JavaScript and CSS support the browser interface.",
+      "Mapbox autocomplete and geocoding produce GeoJSON coordinates for listing maps with markers.",
+      "Passport handles user authentication with MongoDB-backed sessions. Listing owners and review authors have separate authorization checks.",
+      "Listing image files are stored in Cloudinary and their metadata is stored in MongoDB. Joi and centralized error handling validate incoming data."
+    ],
+    keyCapabilities: [
+      "Accommodation listing discovery & category filtering",
+      "Listing creation, editing, and deletion with ownership control",
+      "Authentication and authorization with Passport.js",
+      "Interactive Mapbox geolocation & location autocomplete",
+      "Review and 5-star rating system with Cloudinary image management",
+      "MongoDB persistence with Joi server-side validation"
+    ],
+    techStack: [
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "EJS",
+      "Bootstrap 5",
+      "JavaScript",
+      "Passport.js",
+      "Joi",
+      "Cloudinary",
+      "Multer",
+      "Mapbox",
+      "Express Session",
+      "Connect-Mongo"
+    ],
+    githubUrl: "https://github.com/saadshaikh12312/Wonderlust",
+    liveDemoUrl: "https://wonderlust-rqhl.onrender.com/listings",
+    images: [
+      {
+        url: "/images/wonderlust/01-home-explore.webp",
+        previewUrl: "/images/wonderlust/01-home-explore-preview.webp",
+        thumbnailUrl: "/images/wonderlust/01-home-explore-thumb.webp",
+        caption: "Explore Listings & Category Filter Bar"
+      },
+      {
+        url: "/images/wonderlust/02-listing-details.webp",
+        previewUrl: "/images/wonderlust/02-listing-details-preview.webp",
+        thumbnailUrl: "/images/wonderlust/02-listing-details-thumb.webp",
+        caption: "Accommodation Details & Pricing View"
+      },
+      {
+        url: "/images/wonderlust/03-mapbox.webp",
+        previewUrl: "/images/wonderlust/03-mapbox-preview.webp",
+        thumbnailUrl: "/images/wonderlust/03-mapbox-thumb.webp",
+        caption: "Interactive Mapbox Geolocation"
+      },
+      {
+        url: "/images/wonderlust/04-add-listing.webp",
+        previewUrl: "/images/wonderlust/04-add-listing-preview.webp",
+        thumbnailUrl: "/images/wonderlust/04-add-listing-thumb.webp",
+        caption: "Add New Listing Creation Form"
+      },
+      {
+        url: "/images/wonderlust/05-update-listing.webp",
+        previewUrl: "/images/wonderlust/05-update-listing-preview.webp",
+        thumbnailUrl: "/images/wonderlust/05-update-listing-thumb.webp",
+        caption: "Update / Edit Existing Listing"
+      },
+      {
+        url: "/images/wonderlust/06-signup.webp",
+        previewUrl: "/images/wonderlust/06-signup-preview.webp",
+        thumbnailUrl: "/images/wonderlust/06-signup-thumb.webp",
+        caption: "User Account Registration"
+      },
+      {
+        url: "/images/wonderlust/07-login.webp",
+        previewUrl: "/images/wonderlust/07-login-preview.webp",
+        thumbnailUrl: "/images/wonderlust/07-login-thumb.webp",
+        caption: "User Authentication Login"
+      },
+      {
+        url: "/images/wonderlust/08-reviews.webp",
+        previewUrl: "/images/wonderlust/08-reviews-preview.webp",
+        thumbnailUrl: "/images/wonderlust/08-reviews-thumb.webp",
+        caption: "Review & 5-Star Rating Subsystem"
+      }
+    ]
+  },
 ];
 
 export const portfolioSiteData = {
