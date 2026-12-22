@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ExternalLink, CheckCircle2, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 import { GithubIcon } from '../common/Icons';
 
@@ -20,6 +20,23 @@ export default function ProjectCard({
 }) {
   const currentImage = project.images[currentImgIndex];
   const demoHostname = getDemoHostname(project.liveDemoUrl);
+  const thumbnailStripRef = useRef(null);
+
+  useEffect(() => {
+    const strip = thumbnailStripRef.current;
+    const selected = strip?.children[currentImgIndex];
+    if (!selected) return;
+
+    const stripBounds = strip.getBoundingClientRect();
+    const selectedBounds = selected.getBoundingClientRect();
+
+    if (selectedBounds.right > stripBounds.right) {
+      strip.scrollLeft += selectedBounds.right - stripBounds.right;
+    } else if (selectedBounds.left < stripBounds.left) {
+      strip.scrollLeft += selectedBounds.left - stripBounds.left;
+    }
+  }, [currentImgIndex]);
+
   const openScreenshot = (event) => {
     onExpandModal(
       { url: currentImage.url, caption: `${project.title} — ${currentImage.caption}` },
@@ -59,7 +76,7 @@ export default function ProjectCard({
                   <Maximize2 className="w-3 h-3" />
                 </button>
                 <span className="text-[9.5px] sm:text-[10px] font-mono text-slate-400">
-                  0{currentImgIndex + 1} / 0{project.images.length}
+                  {String(currentImgIndex + 1).padStart(2, '0')} / {String(project.images.length).padStart(2, '0')}
                 </span>
               </div>
             </div>
@@ -110,7 +127,7 @@ export default function ProjectCard({
           </div>
 
           {/* Thumbnail Gallery Strip */}
-          <div className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+          <div ref={thumbnailStripRef} className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
             {project.images.map((img, idx) => (
               <button
                 key={idx}

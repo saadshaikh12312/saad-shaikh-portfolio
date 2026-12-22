@@ -130,17 +130,62 @@ export const projectsData = [
       {
         url: "/images/bookloop/01-browse-books.webp",
         thumbnailUrl: "/images/bookloop/01-browse-books-thumb.webp",
-        caption: "Available Books Catalog & Search Filters"
+        caption: "Available Books Catalog"
       },
       {
-        url: "/images/bookloop/02-landing.webp",
-        thumbnailUrl: "/images/bookloop/02-landing-thumb.webp",
-        caption: "Landing Banner & Student Marketplace"
+        url: "/images/bookloop/02-filter-books.webp",
+        thumbnailUrl: "/images/bookloop/02-filter-books-thumb.webp",
+        caption: "Filter by Course, Condition & Exchange Type"
       },
       {
-        url: "/images/bookloop/03-add-book.webp",
-        thumbnailUrl: "/images/bookloop/03-add-book-thumb.webp",
-        caption: "Host / Add New Book Listing Form"
+        url: "/images/bookloop/03-search-results.webp",
+        thumbnailUrl: "/images/bookloop/03-search-results-thumb.webp",
+        caption: "Subject Search & Matching Books"
+      },
+      {
+        url: "/images/bookloop/04-book-details.webp",
+        thumbnailUrl: "/images/bookloop/04-book-details-thumb.webp",
+        caption: "Book Details & Request Action"
+      },
+      {
+        url: "/images/bookloop/05-donation-listing.webp",
+        thumbnailUrl: "/images/bookloop/05-donation-listing-thumb.webp",
+        caption: "Textbook Donation Listing"
+      },
+      {
+        url: "/images/bookloop/06-signup.webp",
+        thumbnailUrl: "/images/bookloop/06-signup-thumb.webp",
+        caption: "Student Account Registration"
+      },
+      {
+        url: "/images/bookloop/07-login.webp",
+        thumbnailUrl: "/images/bookloop/07-login-thumb.webp",
+        caption: "User Login"
+      },
+      {
+        url: "/images/bookloop/08-add-book.webp",
+        thumbnailUrl: "/images/bookloop/08-add-book-thumb.webp",
+        caption: "Host a Book — Listing Details"
+      },
+      {
+        url: "/images/bookloop/09-exchange-upload.webp",
+        thumbnailUrl: "/images/bookloop/09-exchange-upload-thumb.webp",
+        caption: "Pricing, Exchange Options & Image Upload"
+      },
+      {
+        url: "/images/bookloop/10-my-books.webp",
+        thumbnailUrl: "/images/bookloop/10-my-books-thumb.webp",
+        caption: "My Books — Personal Listings"
+      },
+      {
+        url: "/images/bookloop/11-owner-controls.webp",
+        thumbnailUrl: "/images/bookloop/11-owner-controls-thumb.webp",
+        caption: "Owned Listing — Edit & Mark as Sold"
+      },
+      {
+        url: "/images/bookloop/12-edit-book.webp",
+        thumbnailUrl: "/images/bookloop/12-edit-book-thumb.webp",
+        caption: "Edit Existing Book Details"
       }
     ]
   }
