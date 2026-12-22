@@ -46,8 +46,8 @@ export default function Typewriter({ phrases, typingSpeed = 75, deletingSpeed = 
     return () => clearTimeout(timeout);
   }, [text, isDeleting, phraseIndex, phrases, typingSpeed, deletingSpeed, pauseTime, prefersReducedMotion]);
 
-  const renderStyledText = (rawText) => {
-    const devIndex = rawText.indexOf('Developer');
+  const renderStyledText = (rawText, fullPhrase = rawText) => {
+    const devIndex = fullPhrase.indexOf('Developer');
     if (devIndex !== -1) {
       const prefix = rawText.substring(0, devIndex);
       const rest = rawText.substring(devIndex);
@@ -72,7 +72,7 @@ export default function Typewriter({ phrases, typingSpeed = 75, deletingSpeed = 
 
   return (
     <span className="inline-flex items-center font-bold whitespace-nowrap select-none">
-      <span>{renderStyledText(text)}</span>
+      <span>{renderStyledText(text, phrases?.[phraseIndex % phrases.length])}</span>
       <span
         className={`ml-1 inline-block w-[3px] h-[0.85em] bg-[#FF986B] align-middle transition-opacity duration-150 ${
           cursorVisible ? 'opacity-100' : 'opacity-0'
