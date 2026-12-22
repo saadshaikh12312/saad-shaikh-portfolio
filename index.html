@@ -35,13 +35,15 @@
       }
 
       const root = document.documentElement;
-      root.setAttribute('data-portfolio-loading', '');
+      root.setAttribute('data-portfolio-loading', 'loading');
 
       // Release the overlay even if the app fails to initialize.
       const fallback = window.setTimeout(finish, 10000);
       function finish() {
-        root.removeAttribute('data-portfolio-loading');
+        if (root.getAttribute('data-portfolio-loading') !== 'loading') return;
         window.clearTimeout(fallback);
+        root.setAttribute('data-portfolio-loading', 'revealing');
+        window.setTimeout(() => root.removeAttribute('data-portfolio-loading'), 600);
       }
 
       document.addEventListener('portfolio:ready', finish, { once: true });
@@ -56,16 +58,18 @@
       place-items: center;
       box-sizing: border-box;
       padding: 1rem;
-      background: radial-gradient(ellipse at center, #241d22 0%, #111722 44%, #0b1018 80%);
+      background:
+        radial-gradient(ellipse at 50% 45%, #ff986b12 0%, transparent 38%),
+        radial-gradient(ellipse at center, #151c27 0%, #0b1018 76%);
       color: #f5f7fa;
       font-family: system-ui, sans-serif;
       visibility: hidden;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 340ms cubic-bezier(.22, 1, .36, 1), visibility 340ms step-end;
+      transition: opacity 460ms cubic-bezier(.4, 0, .2, 1), visibility 460ms step-end;
     }
 
-    html[data-portfolio-loading] #portfolio-loader {
+    html[data-portfolio-loading="loading"] #portfolio-loader {
       visibility: visible;
       opacity: 1;
       pointer-events: auto;
@@ -75,43 +79,76 @@
     .portfolio-loader-content {
       display: grid;
       justify-items: center;
-      gap: clamp(.7rem, 3vh, 1.25rem);
+      gap: clamp(.75rem, 3vh, 1.4rem);
       width: min(100%, 20rem);
       text-align: center;
+      transition: transform 460ms cubic-bezier(.22, 1, .36, 1), opacity 300ms ease;
+    }
+
+    html[data-portfolio-loading="revealing"] .portfolio-loader-content {
+      transform: translateY(-.85rem) scale(.96);
+      opacity: 0;
     }
 
     .portfolio-loader-mark {
       position: relative;
       display: grid;
       place-items: center;
-      width: clamp(4rem, min(24vw, 23vh), 7rem);
+      width: clamp(4.5rem, min(29vw, 25vh), 8.25rem);
       aspect-ratio: 1;
       box-sizing: border-box;
-      border: 1px solid #ed9b79;
-      border-radius: 27%;
-      background: linear-gradient(150deg, #26232a, #111823 75%);
-      box-shadow: 0 0 2rem #ff986b24, inset 0 1px 0 #ffffff19;
-      color: #ffb58f;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: clamp(1.8rem, min(10vw, 10vh), 3.2rem);
-      font-weight: 700;
-      letter-spacing: -.09em;
-      line-height: 1;
-      animation: portfolio-mark-glow 1.55s ease-in-out infinite alternate;
-      animation-play-state: paused;
+      overflow: hidden;
+      isolation: isolate;
+      border-radius: 29%;
+      background: #503a37;
+      box-shadow: 0 0 0 .4rem #ff986b0d, 0 0 2.6rem #ff986b20, 0 1rem 2rem #05080c55;
     }
 
     .portfolio-loader-mark::before {
       content: '';
       position: absolute;
-      inset: -.45rem;
-      border: 1px solid #ff986b26;
-      border-radius: 31%;
+      inset: -50%;
+      background: conic-gradient(from 25deg, transparent 0deg 24deg, #ff986b 70deg, #ffe2cf 95deg, #ff986b66 120deg, transparent 170deg 360deg);
+      animation: portfolio-border-orbit 1.8s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .portfolio-loader-mark::after {
+      content: '';
+      position: absolute;
+      inset: 1.5px;
+      border-radius: inherit;
+      background: linear-gradient(145deg, #242630, #141a24 64%, #101621);
+      box-shadow: inset 0 1px 0 #ffffff0f;
+    }
+
+    .portfolio-loader-monogram {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 7%;
+      width: 64%;
+      height: 43%;
+      transform: skewX(-9deg);
+      filter: drop-shadow(0 .12rem .6rem #ff986b35);
+    }
+
+    .portfolio-loader-monogram > span {
+      display: block;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(155deg, #ffdfc9, #ff986b);
+      clip-path: polygon(30% 0, 100% 0, 81% 20%, 38% 20%, 22% 34%, 22% 40%, 72% 40%, 100% 61%, 100% 76%, 70% 100%, 0 100%, 19% 80%, 62% 80%, 78% 66%, 78% 60%, 28% 60%, 0 39%, 0 24%);
+    }
+
+    .portfolio-loader-monogram > span + span {
+      background: linear-gradient(155deg, #fff3e9, #ffb58f);
     }
 
     .portfolio-loader-name {
       margin: 0;
-      font-size: clamp(1.15rem, 5vw, 1.5rem);
+      font-size: clamp(1.2rem, 5.4vw, 1.65rem);
       font-weight: 650;
       letter-spacing: -.025em;
       line-height: 1.2;
@@ -123,16 +160,16 @@
       gap: .6rem;
       color: #aab6c6;
       font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: .72rem;
+      font-size: .76rem;
       line-height: 1.4;
     }
 
     .portfolio-loader-track {
-      width: clamp(5rem, 26vw, 8rem);
+      width: clamp(6rem, 30vw, 9rem);
       height: 3px;
       overflow: hidden;
       border-radius: 999px;
-      background: #2a303b;
+      background: #2b3442;
     }
 
     .portfolio-loader-track::after {
@@ -141,19 +178,22 @@
       width: 48%;
       height: 100%;
       border-radius: inherit;
-      background: linear-gradient(90deg, #ff986b, #ffcfb3);
-      animation: portfolio-loading-progress 950ms ease-in-out infinite alternate;
+      background: linear-gradient(90deg, #d87955, #ffcfb3, #ff986b);
+      animation: portfolio-loading-progress 800ms ease-in-out infinite alternate;
       animation-play-state: paused;
     }
 
-    html[data-portfolio-loading] .portfolio-loader-mark,
-    html[data-portfolio-loading] .portfolio-loader-track::after {
+    html[data-portfolio-loading="loading"] .portfolio-loader-mark::before,
+    html[data-portfolio-loading="loading"] .portfolio-loader-track::after {
       animation-play-state: running;
     }
 
-    @keyframes portfolio-mark-glow {
-      from { box-shadow: 0 0 1.2rem #ff986b12, inset 0 1px 0 #ffffff19; }
-      to { box-shadow: 0 0 2.75rem #ff986b39, inset 0 1px 0 #ffffff19; }
+    html[data-portfolio-loading="revealing"] #home > div {
+      animation: portfolio-hero-reveal 540ms cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    @keyframes portfolio-border-orbit {
+      to { transform: rotate(1turn); }
     }
 
     @keyframes portfolio-loading-progress {
@@ -161,10 +201,17 @@
       to { transform: translateX(108%); }
     }
 
+    @keyframes portfolio-hero-reveal {
+      from { opacity: .55; transform: translateY(.65rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      #portfolio-loader { transition: none; }
-      .portfolio-loader-mark,
-      .portfolio-loader-track::after { animation: none; }
+      #portfolio-loader,
+      .portfolio-loader-content { transition: none; }
+      .portfolio-loader-mark::before,
+      .portfolio-loader-track::after,
+      html[data-portfolio-loading="revealing"] #home > div { animation: none; }
     }
   </style>
 
@@ -352,7 +399,9 @@
 >
   <div id="portfolio-loader" role="status">
     <div class="portfolio-loader-content">
-      <div class="portfolio-loader-mark" aria-hidden="true">SS</div>
+      <div class="portfolio-loader-mark" aria-hidden="true">
+        <div class="portfolio-loader-monogram"><span></span><span></span></div>
+      </div>
       <p class="portfolio-loader-name">Saad Shaikh</p>
       <div class="portfolio-loader-progress">
         <div class="portfolio-loader-track" aria-hidden="true"></div>
