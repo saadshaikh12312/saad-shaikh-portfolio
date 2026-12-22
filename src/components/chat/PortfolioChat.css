@@ -1,0 +1,38 @@
+.chat-launcher-tooltip {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 160ms ease, visibility 160ms;
+}
+
+.chat-launcher:focus-visible .chat-launcher-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  .chat-launcher:hover .chat-launcher-tooltip {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@keyframes chat-launcher-nudge {
+  0%, 68%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  75% {
+    transform: translateY(-3px) rotate(-9deg);
+  }
+  82% {
+    transform: translateY(-3px) rotate(9deg);
+  }
+  90% {
+    transform: translateY(0) rotate(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chat-launcher-icon {
+    animation: chat-launcher-nudge 5s ease-in-out infinite;
+  }
+}

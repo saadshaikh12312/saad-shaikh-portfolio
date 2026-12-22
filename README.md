@@ -210,6 +210,51 @@ Runs the contact form validation tests with Node.js's built-in test runner, with
 
 ---
 
+## Portfolio chat API
+
+The chat widget opens from the **Ask about Saad** button and uses a Netlify
+Function at `POST /api/chat`. Send
+`{ "message": "Which project uses Mapbox?" }` as JSON to receive a JSON object
+with a `reply`. To continue a conversation, include a `history` array with up to
+three completed exchanges, in order. Each entry has a `role` of `"user"` or
+`"assistant"` and a `text` string.
+
+The function sends selected public facts from `src/data` to Gemini 3.5 Flash-Lite.
+It asks Gemini to answer from those facts and sends visitors to the Contact section
+for direct contact details. Netlify is configured to allow six requests per minute
+per IP and domain. Google also applies project-level quotas.
+
+For local development, set `PORTFOLIO_GEMINI_API_KEY` in an ignored `.env` or `.env.local`
+file using an API key from a free-tier Gemini project, then run `npm run dev`.
+Vite also accepts the existing `GEMINI_API_KEY` variable as a local-only alias.
+Open the portfolio and click **Ask about Saad**. The development server invokes
+the same chat handler as Netlify, without Netlify's deployed rate limiter.
+
+For a direct local smoke test, set `PORTFOLIO_GEMINI_API_KEY` in an ignored `.env.local`
+file using an API key from your free-tier Google AI Studio project. From the
+repository root, invoke the function directly with Node:
+
+```powershell
+@'
+import chat from './netlify/functions/portfolio-chat.mjs';
+
+const response = await chat(new Request('http://localhost/api/chat', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ message: 'Which project uses Mapbox?' }),
+}));
+console.log(response.status, await response.json());
+'@ | node --env-file=.env.local --input-type=module
+```
+
+For a Netlify preview, set the same variable through Netlify's environment
+settings for that deploy context. Keep the key out of Git and client-side
+variables. The direct Node smoke test skips Netlify routing and rate limiting.
+Google may use free-tier prompts and responses to improve its products. Use
+public portfolio questions and avoid entering personal or sensitive information.
+See [Gemini pricing](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite)
+and [rate limits](https://aistudio.google.com/docs/rate-limits).
+
 ## 🚀 Deployment Guide
 
 ### Netlify (Configured via `netlify.toml`)

@@ -9,6 +9,7 @@ import Projects from '../sections/Projects/Projects';
 import Experience from '../sections/Experience/Experience';
 import Education from '../sections/Education/Education';
 import Contact from '../sections/Contact/Contact';
+import PortfolioChat from '../components/chat/PortfolioChat';
 
 export default function App() {
   return (
@@ -32,6 +33,7 @@ export default function App() {
 
       {/* Site Footer */}
       <Footer />
+      <PortfolioChat />
     </div>
   );
 }
