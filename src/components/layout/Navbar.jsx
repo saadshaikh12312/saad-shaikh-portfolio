@@ -32,6 +32,12 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!mobileMenuOpen) return undefined;
+    const closeOnOutsideInteraction = (event) => {
+      if (!event.target.closest?.('#mobile-navigation-panel') &&
+          !menuToggleRef.current?.contains(event.target)) {
+        setMobileMenuOpen(false);
+      }
+    };
     const handleKeyDown = (event) => {
       if (event.key === 'Escape' && !document.querySelector('dialog[open]')) {
         setMobileMenuOpen(false);
@@ -39,7 +45,13 @@ export default function Navbar() {
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    document.addEventListener('focusin', closeOnOutsideInteraction);
+    document.addEventListener('pointerdown', closeOnOutsideInteraction);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('focusin', closeOnOutsideInteraction);
+      document.removeEventListener('pointerdown', closeOnOutsideInteraction);
+    };
   }, [mobileMenuOpen]);
 
   // Keep normal link navigation: hashes, browser Back/Forward and new tabs work.

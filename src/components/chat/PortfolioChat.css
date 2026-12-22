@@ -37,31 +37,44 @@
   }
 }
 
-/* Give the conversation space to scroll when a phone is held in landscape. */
-@media (max-height: 480px) {
-  .portfolio-chat-shell[data-open="true"] {
-    bottom: max(0.5rem, env(safe-area-inset-bottom));
-    z-index: 60;
-  }
+.portfolio-chat-shell[data-open] {
+  --chat-bottom: max(1rem, env(safe-area-inset-bottom));
+  bottom: calc(var(--chat-bottom) + var(--chat-keyboard-offset, 0px));
+}
 
+.portfolio-chat-shell .portfolio-chat-panel {
+  height: min(38rem, calc(var(--chat-visible-height, 100dvh) - var(--chat-bottom) - 5.25rem));
+}
+
+@media (min-width: 640px) {
+  .portfolio-chat-shell[data-open] { --chat-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
   .portfolio-chat-shell .portfolio-chat-panel {
-    height: calc(100dvh - max(0.5rem, env(safe-area-inset-top)) - max(0.5rem, env(safe-area-inset-bottom)));
+    height: min(39rem, calc(var(--chat-visible-height, 100dvh) - var(--chat-bottom) - 5.5rem));
   }
+}
 
-  .portfolio-chat-panel .portfolio-chat-header,
-  .portfolio-chat-panel .portfolio-chat-composer {
-    padding-block: 0.5rem;
-  }
+/* Use the visual viewport so the composer remains reachable above the keyboard. */
+.portfolio-chat-shell[data-short-viewport] {
+  --chat-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  z-index: 60;
+}
+
+.portfolio-chat-shell[data-short-viewport] .portfolio-chat-panel {
+  height: calc(var(--chat-visible-height, 100dvh) - var(--chat-bottom) - max(0.5rem, env(safe-area-inset-top)));
+}
+
+.portfolio-chat-shell[data-short-viewport] .portfolio-chat-header,
+.portfolio-chat-shell[data-short-viewport] .portfolio-chat-composer {
+  padding-block: 0.5rem;
 }
 
 /* Public Netlify pages inject a fixed 64px-high badge in the bottom-right corner. */
 body:has(> #nl-badge-frame) .portfolio-chat-shell {
   --chat-bottom: max(76px, calc(env(safe-area-inset-bottom) + 1rem));
-  bottom: var(--chat-bottom);
 }
 
 body:has(> #nl-badge-frame) .portfolio-chat-panel {
-  height: min(39rem, calc(100dvh - var(--chat-bottom) - 5rem));
+  height: min(39rem, calc(var(--chat-visible-height, 100dvh) - var(--chat-bottom) - 5rem));
 }
 
 /* Keep the footer's final links accessible above both fixed controls. */
@@ -69,20 +82,47 @@ body:has(> #nl-badge-frame) footer {
   padding-bottom: max(9.5rem, calc(env(safe-area-inset-bottom) + 8.5rem));
 }
 
-@media (max-height: 480px) {
-  body:has(> #nl-badge-frame) .portfolio-chat-panel {
-    height: calc(100dvh - var(--chat-bottom) - max(0.5rem, env(safe-area-inset-top)));
-  }
+body:has(> #nl-badge-frame) .portfolio-chat-shell[data-short-viewport] .portfolio-chat-panel {
+  height: calc(var(--chat-visible-height, 100dvh) - var(--chat-bottom) - max(0.5rem, env(safe-area-inset-top)));
 }
 
-@media (max-height: 480px) and (min-width: 520px) {
+@media (min-width: 520px) {
   /* In landscape, place the chat next to the badge to preserve conversation height. */
-  body:has(> #nl-badge-frame) .portfolio-chat-shell {
+  body:has(> #nl-badge-frame) .portfolio-chat-shell[data-short-viewport] {
     --chat-bottom: max(0.5rem, env(safe-area-inset-bottom));
     right: max(210px, env(safe-area-inset-right));
   }
 
-  body:has(> #nl-badge-frame) .portfolio-chat-panel {
+  body:has(> #nl-badge-frame) .portfolio-chat-shell[data-short-viewport] .portfolio-chat-panel {
     width: min(25rem, calc(100vw - 222px));
   }
+}
+
+.portfolio-chat-shell[data-compact-viewport] .portfolio-chat-header,
+.portfolio-chat-shell[data-compact-viewport] .portfolio-chat-composer {
+  flex-shrink: 0;
+  padding: .25rem .5rem;
+}
+
+.portfolio-chat-shell[data-compact-viewport] .portfolio-chat-header > div:first-child,
+.portfolio-chat-shell[data-compact-viewport] .portfolio-chat-header button {
+  width: 2rem;
+  height: 2rem;
+}
+
+.portfolio-chat-shell[data-compact-viewport] [role="log"] {
+  padding: .25rem .5rem;
+}
+
+.portfolio-chat-shell[data-compact-viewport] .portfolio-chat-composer form {
+  padding: .25rem;
+}
+
+.portfolio-chat-shell[data-compact-viewport] .portfolio-chat-composer textarea,
+.portfolio-chat-shell[data-compact-viewport] .portfolio-chat-composer button {
+  height: 2rem;
+}
+
+.portfolio-chat-shell[data-compact-viewport] .portfolio-chat-composer > p {
+  margin-top: .25rem;
 }

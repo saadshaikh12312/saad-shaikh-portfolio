@@ -44,41 +44,49 @@ export const projectsData = [
     images: [
       {
         url: "/images/wonderlust/01-home-explore.webp",
+        previewUrl: "/images/wonderlust/01-home-explore-preview.webp",
         thumbnailUrl: "/images/wonderlust/01-home-explore-thumb.webp",
         caption: "Explore Listings & Category Filter Bar"
       },
       {
         url: "/images/wonderlust/02-listing-details.webp",
+        previewUrl: "/images/wonderlust/02-listing-details-preview.webp",
         thumbnailUrl: "/images/wonderlust/02-listing-details-thumb.webp",
         caption: "Accommodation Details & Pricing View"
       },
       {
         url: "/images/wonderlust/03-mapbox.webp",
+        previewUrl: "/images/wonderlust/03-mapbox-preview.webp",
         thumbnailUrl: "/images/wonderlust/03-mapbox-thumb.webp",
         caption: "Interactive Mapbox Geolocation"
       },
       {
         url: "/images/wonderlust/04-add-listing.webp",
+        previewUrl: "/images/wonderlust/04-add-listing-preview.webp",
         thumbnailUrl: "/images/wonderlust/04-add-listing-thumb.webp",
         caption: "Add New Listing Creation Form"
       },
       {
         url: "/images/wonderlust/05-update-listing.webp",
+        previewUrl: "/images/wonderlust/05-update-listing-preview.webp",
         thumbnailUrl: "/images/wonderlust/05-update-listing-thumb.webp",
         caption: "Update / Edit Existing Listing"
       },
       {
         url: "/images/wonderlust/06-signup.webp",
+        previewUrl: "/images/wonderlust/06-signup-preview.webp",
         thumbnailUrl: "/images/wonderlust/06-signup-thumb.webp",
         caption: "User Account Registration"
       },
       {
         url: "/images/wonderlust/07-login.webp",
+        previewUrl: "/images/wonderlust/07-login-preview.webp",
         thumbnailUrl: "/images/wonderlust/07-login-thumb.webp",
         caption: "User Authentication Login"
       },
       {
         url: "/images/wonderlust/08-reviews.webp",
+        previewUrl: "/images/wonderlust/08-reviews-preview.webp",
         thumbnailUrl: "/images/wonderlust/08-reviews-thumb.webp",
         caption: "Review & 5-Star Rating Subsystem"
       }
@@ -129,61 +137,73 @@ export const projectsData = [
     images: [
       {
         url: "/images/bookloop/01-browse-books.webp",
+        previewUrl: "/images/bookloop/01-browse-books-preview.webp",
         thumbnailUrl: "/images/bookloop/01-browse-books-thumb.webp",
         caption: "Available Books Catalog"
       },
       {
         url: "/images/bookloop/02-filter-books.webp",
+        previewUrl: "/images/bookloop/02-filter-books-preview.webp",
         thumbnailUrl: "/images/bookloop/02-filter-books-thumb.webp",
         caption: "Filter by Course, Condition & Exchange Type"
       },
       {
         url: "/images/bookloop/03-search-results.webp",
+        previewUrl: "/images/bookloop/03-search-results-preview.webp",
         thumbnailUrl: "/images/bookloop/03-search-results-thumb.webp",
         caption: "Subject Search & Matching Books"
       },
       {
         url: "/images/bookloop/04-book-details.webp",
+        previewUrl: "/images/bookloop/04-book-details-preview.webp",
         thumbnailUrl: "/images/bookloop/04-book-details-thumb.webp",
         caption: "Book Details & Request Action"
       },
       {
         url: "/images/bookloop/05-donation-listing.webp",
+        previewUrl: "/images/bookloop/05-donation-listing-preview.webp",
         thumbnailUrl: "/images/bookloop/05-donation-listing-thumb.webp",
         caption: "Textbook Donation Listing"
       },
       {
         url: "/images/bookloop/06-signup.webp",
+        previewUrl: "/images/bookloop/06-signup-preview.webp",
         thumbnailUrl: "/images/bookloop/06-signup-thumb.webp",
         caption: "Student Account Registration"
       },
       {
         url: "/images/bookloop/07-login.webp",
+        previewUrl: "/images/bookloop/07-login-preview.webp",
         thumbnailUrl: "/images/bookloop/07-login-thumb.webp",
         caption: "User Login"
       },
       {
         url: "/images/bookloop/08-add-book.webp",
+        previewUrl: "/images/bookloop/08-add-book-preview.webp",
         thumbnailUrl: "/images/bookloop/08-add-book-thumb.webp",
         caption: "Host a Book — Listing Details"
       },
       {
         url: "/images/bookloop/09-exchange-upload.webp",
+        previewUrl: "/images/bookloop/09-exchange-upload-preview.webp",
         thumbnailUrl: "/images/bookloop/09-exchange-upload-thumb.webp",
         caption: "Pricing, Exchange Options & Image Upload"
       },
       {
         url: "/images/bookloop/10-my-books.webp",
+        previewUrl: "/images/bookloop/10-my-books-preview.webp",
         thumbnailUrl: "/images/bookloop/10-my-books-thumb.webp",
         caption: "My Books — Personal Listings"
       },
       {
         url: "/images/bookloop/11-owner-controls.webp",
+        previewUrl: "/images/bookloop/11-owner-controls-preview.webp",
         thumbnailUrl: "/images/bookloop/11-owner-controls-thumb.webp",
         caption: "Owned Listing — Edit & Mark as Sold"
       },
       {
         url: "/images/bookloop/12-edit-book.webp",
+        previewUrl: "/images/bookloop/12-edit-book-preview.webp",
         thumbnailUrl: "/images/bookloop/12-edit-book-thumb.webp",
         caption: "Edit Existing Book Details"
       }
