@@ -48,6 +48,7 @@ export default function PortfolioChat() {
   const [pending, setPending] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const shellRef = useRef(null);
   const launcherRef = useRef(null);
   const closeRef = useRef(null);
   const inputRef = useRef(null);
@@ -56,6 +57,33 @@ export default function PortfolioChat() {
 
   useEffect(() => {
     if (open) closeRef.current?.focus({ preventScroll: true });
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const shell = shellRef.current;
+    const viewport = window.visualViewport;
+    const updateViewport = () => {
+      const height = viewport?.height ?? window.innerHeight;
+      const keyboardOffset = Math.max(0, window.innerHeight - height - (viewport?.offsetTop ?? 0));
+      shell.style.setProperty('--chat-visible-height', `${height}px`);
+      shell.style.setProperty('--chat-keyboard-offset', `${keyboardOffset}px`);
+      shell.toggleAttribute('data-short-viewport', height <= 480);
+      shell.toggleAttribute('data-compact-viewport', height <= 340);
+    };
+    updateViewport();
+    window.addEventListener('resize', updateViewport);
+    viewport?.addEventListener('resize', updateViewport);
+    viewport?.addEventListener('scroll', updateViewport);
+    return () => {
+      window.removeEventListener('resize', updateViewport);
+      viewport?.removeEventListener('resize', updateViewport);
+      viewport?.removeEventListener('scroll', updateViewport);
+      shell.style.removeProperty('--chat-visible-height');
+      shell.style.removeProperty('--chat-keyboard-offset');
+      shell.removeAttribute('data-short-viewport');
+      shell.removeAttribute('data-compact-viewport');
+    };
   }, [open]);
 
   useEffect(() => {
@@ -145,7 +173,7 @@ export default function PortfolioChat() {
   const hasConversation = messages.length > 0 || Boolean(pending);
 
   return (
-    <div data-open={open} className="portfolio-chat-shell fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(.75rem,env(safe-area-inset-right))] z-40 sm:right-[max(1.5rem,env(safe-area-inset-right))] sm:bottom-6">
+    <div ref={shellRef} data-open={open} className="portfolio-chat-shell fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(.75rem,env(safe-area-inset-right))] z-40 sm:right-[max(1.5rem,env(safe-area-inset-right))] sm:bottom-6">
       {!open && (
         <button
           ref={launcherRef}

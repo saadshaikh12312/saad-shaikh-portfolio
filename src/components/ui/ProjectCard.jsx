@@ -68,14 +68,14 @@ export default function ProjectCard({
               <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                 <button
                   onClick={openScreenshot}
-                  className="p-0.5 rounded text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
+                  className="grid h-8 w-8 place-items-center rounded text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
                   title="Expand screenshot"
                   aria-label="Expand screenshot"
                   type="button"
                 >
-                  <Maximize2 className="w-3 h-3" />
+                  <Maximize2 className="w-4 h-4" />
                 </button>
-                <span className="text-[9.5px] sm:text-[10px] font-mono text-slate-400">
+                <span aria-live="polite" className="text-[9.5px] sm:text-[10px] font-mono text-slate-400">
                   {String(currentImgIndex + 1).padStart(2, '0')} / {String(project.images.length).padStart(2, '0')}
                 </span>
               </div>
@@ -91,7 +91,7 @@ export default function ProjectCard({
               >
                 <img
                   key={currentImage.url}
-                  src={currentImage.url}
+                  src={currentImage.previewUrl ?? currentImage.url}
                   loading="lazy"
                   decoding="async"
                   alt={`${project.title} - ${currentImage.caption}`}
@@ -223,6 +223,9 @@ export default function ProjectCard({
           </div>
 
           {/* Action Buttons */}
+          {demoHostname.endsWith('.onrender.com') && (
+            <p className="text-[11px] text-slate-400">The live demo may take a moment to start.</p>
+          )}
           <div className="flex items-center gap-2 sm:gap-2.5 pt-2 border-t border-white/[0.06] w-full">
             <a
               href={project.githubUrl}

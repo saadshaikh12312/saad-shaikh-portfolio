@@ -12,7 +12,11 @@ export function useActiveSection(initialSection = 'home') {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
+    const sections = navLinks.map(({ id }) => document.getElementById(id)).filter(Boolean);
+    let scrollFrame = null;
+
     const handleScroll = () => {
+      scrollFrame = null;
       setIsScrolled(window.scrollY > 15);
 
       const scrollPos = window.scrollY;
@@ -32,31 +36,35 @@ export function useActiveSection(initialSection = 'home') {
       }
 
       // 3. Middle sections: find the section closest to the top offset
-      const sectionIds = navLinks.map(link => link.id);
       let currentSection = 'home';
 
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= SCROLL_SPY_OFFSET) {
-            currentSection = id;
-          }
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= SCROLL_SPY_OFFSET) {
+          currentSection = section.id;
+        } else {
+          break;
         }
       }
 
       setActiveSection(currentSection);
     };
 
+    const scheduleScroll = () => {
+      if (scrollFrame === null) scrollFrame = requestAnimationFrame(handleScroll);
+    };
+
     const handleHashChange = () => {
       const link = navLinks.find(({ href }) => href === window.location.hash);
       if (link) setActiveSection(link.id);
-      else handleScroll();
+      else scheduleScroll();
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scroll', scheduleScroll, { passive: true });
+    window.addEventListener('resize', scheduleScroll, { passive: true });
     window.addEventListener('hashchange', handleHashChange);
     handleScroll();
+    const resizeObserver = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(scheduleScroll);
+    sections.forEach(section => resizeObserver?.observe(section));
 
     // A direct #section URL may arrive before React mounts its target.
     const initialLink = navLinks.find(({ href }) => href === window.location.hash);
@@ -68,8 +76,11 @@ export function useActiveSection(initialSection = 'home') {
       : null;
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('scroll', scheduleScroll);
+      window.removeEventListener('resize', scheduleScroll);
       window.removeEventListener('hashchange', handleHashChange);
+      resizeObserver?.disconnect();
+      if (scrollFrame !== null) cancelAnimationFrame(scrollFrame);
       if (initialFrame !== null) cancelAnimationFrame(initialFrame);
     };
   }, []);

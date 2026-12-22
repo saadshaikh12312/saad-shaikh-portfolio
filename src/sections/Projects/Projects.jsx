@@ -8,22 +8,19 @@ import ProjectCard from '../../components/ui/ProjectCard';
 
 export default function Projects() {
   const [selectedImageModal, setSelectedImageModal] = useState(null);
-  const [activeImageIndexes, setActiveImageIndexes] = useState({
-    wonderlust: 0,
-    bookloop: 0
-  });
+  const [activeImageIndexes, setActiveImageIndexes] = useState({});
 
   const nextImage = (projectId, total) => {
     setActiveImageIndexes(prev => ({
       ...prev,
-      [projectId]: (prev[projectId] + 1) % total
+      [projectId]: ((prev[projectId] ?? 0) + 1) % total
     }));
   };
 
   const prevImage = (projectId, total) => {
     setActiveImageIndexes(prev => ({
       ...prev,
-      [projectId]: (prev[projectId] - 1 + total) % total
+      [projectId]: ((prev[projectId] ?? 0) - 1 + total) % total
     }));
   };
 

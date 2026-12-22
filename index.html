@@ -20,9 +20,273 @@
   />
 
   <!-- Mobile / Browser -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
   <meta name="theme-color" content="#0a0e14" />
   <meta name="color-scheme" content="dark" />
+
+  <!-- First-visit loading screen. Its critical styles are available before the app bundle. -->
+  <script>
+    (() => {
+      const root = document.documentElement;
+      try {
+        if (!sessionStorage.getItem('portfolio-intro-seen')) {
+          root.setAttribute('data-portfolio-loading', 'loading');
+        }
+      } catch {}
+
+      function finish() {
+        if (root.getAttribute('data-portfolio-loading') !== 'loading') return;
+        root.setAttribute('data-portfolio-loading', 'revealing');
+        window.setTimeout(() => root.removeAttribute('data-portfolio-loading'), 600);
+      }
+
+      // A failed app startup must still leave a usable retry action.
+      const fallback = window.setTimeout(() => {
+        root.setAttribute('data-portfolio-error', '');
+        finish();
+      }, 10000);
+
+      document.addEventListener('portfolio:ready', () => {
+        window.clearTimeout(fallback);
+        root.removeAttribute('data-portfolio-error');
+        try { sessionStorage.setItem('portfolio-intro-seen', '1'); } catch {}
+
+        if (root.getAttribute('data-portfolio-loading') !== 'loading') return;
+        const portrait = document.querySelector('#home picture img');
+        if (!portrait || !portrait.decode) {
+          finish();
+          return;
+        }
+
+        // Give the critical portrait a short opportunity to decode on slow networks.
+        // The portfolio becomes usable even if the image stalls or fails.
+        const portraitFallback = window.setTimeout(finish, 1200);
+        portrait.decode().catch(() => {}).finally(() => {
+          window.clearTimeout(portraitFallback);
+          finish();
+        });
+      }, { once: true });
+    })();
+  </script>
+  <style>
+    html { background-color: #0b1018; }
+
+    #portfolio-startup-error { display: none; }
+    html[data-portfolio-error] #portfolio-startup-error {
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 1rem;
+      min-height: 100vh;
+      padding: 1.5rem;
+      box-sizing: border-box;
+      text-align: center;
+      color: #f5f7fa;
+      font-family: system-ui, sans-serif;
+    }
+
+    #portfolio-startup-error a {
+      padding: .7rem 1.2rem;
+      border-radius: .75rem;
+      background: #ffb58f;
+      color: #0b1018;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .portfolio-noscript {
+      padding: 1rem;
+      color: #aab6c6;
+      background: #111823;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+    }
+
+    html[data-portfolio-error]:has(#root[data-prerendered]) #portfolio-startup-error {
+      min-height: auto;
+      position: relative;
+      z-index: 51;
+      padding-top: 5rem;
+    }
+
+    html[data-portfolio-error] #root button,
+    html[data-portfolio-error] #contact form {
+      display: none !important;
+    }
+
+    #portfolio-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      display: grid;
+      place-items: center;
+      box-sizing: border-box;
+      padding: 1rem;
+      background:
+        radial-gradient(ellipse at 50% 45%, #ff986b12 0%, transparent 38%),
+        radial-gradient(ellipse at center, #151c27 0%, #0b1018 76%);
+      color: #f5f7fa;
+      font-family: system-ui, sans-serif;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 460ms cubic-bezier(.4, 0, .2, 1), visibility 460ms step-end;
+    }
+
+    html[data-portfolio-loading="loading"] #portfolio-loader {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: none;
+    }
+
+    .portfolio-loader-content {
+      display: grid;
+      justify-items: center;
+      gap: clamp(.75rem, 3vh, 1.4rem);
+      width: min(100%, 20rem);
+      text-align: center;
+      transition: transform 460ms cubic-bezier(.22, 1, .36, 1), opacity 300ms ease;
+    }
+
+    html[data-portfolio-loading="revealing"] .portfolio-loader-content {
+      transform: translateY(-.85rem) scale(.96);
+      opacity: 0;
+    }
+
+    .portfolio-loader-mark {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: clamp(4.5rem, min(29vw, 25vh), 8.25rem);
+      aspect-ratio: 1;
+      box-sizing: border-box;
+      overflow: hidden;
+      isolation: isolate;
+      border-radius: 29%;
+      background: #503a37;
+      box-shadow: 0 0 0 .4rem #ff986b0d, 0 0 2.6rem #ff986b20, 0 1rem 2rem #05080c55;
+    }
+
+    .portfolio-loader-mark::before {
+      content: '';
+      position: absolute;
+      inset: -50%;
+      background: conic-gradient(from 25deg, transparent 0deg 24deg, #ff986b 70deg, #ffe2cf 95deg, #ff986b66 120deg, transparent 170deg 360deg);
+      animation: portfolio-border-orbit 1.8s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .portfolio-loader-mark::after {
+      content: '';
+      position: absolute;
+      inset: 1.5px;
+      border-radius: inherit;
+      background: linear-gradient(145deg, #242630, #141a24 64%, #101621);
+      box-shadow: inset 0 1px 0 #ffffff0f;
+    }
+
+    .portfolio-loader-monogram {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 7%;
+      width: 64%;
+      height: 43%;
+      transform: skewX(-9deg);
+      filter: drop-shadow(0 .12rem .6rem #ff986b35);
+    }
+
+    .portfolio-loader-monogram > span {
+      display: block;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(155deg, #ffdfc9, #ff986b);
+      clip-path: polygon(30% 0, 100% 0, 81% 20%, 38% 20%, 22% 34%, 22% 40%, 72% 40%, 100% 61%, 100% 76%, 70% 100%, 0 100%, 19% 80%, 62% 80%, 78% 66%, 78% 60%, 28% 60%, 0 39%, 0 24%);
+    }
+
+    .portfolio-loader-monogram > span + span {
+      background: linear-gradient(155deg, #fff3e9, #ffb58f);
+    }
+
+    .portfolio-loader-name {
+      margin: 0;
+      font-size: clamp(1.2rem, 5.4vw, 1.65rem);
+      font-weight: 650;
+      letter-spacing: -.025em;
+      line-height: 1.2;
+    }
+
+    .portfolio-loader-progress {
+      display: grid;
+      justify-items: center;
+      gap: .6rem;
+      color: #aab6c6;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: .76rem;
+      line-height: 1.4;
+    }
+
+    .portfolio-loader-track {
+      width: clamp(6rem, 30vw, 9rem);
+      height: 3px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #2b3442;
+    }
+
+    .portfolio-loader-track::after {
+      display: block;
+      content: '';
+      width: 48%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #d87955, #ffcfb3, #ff986b);
+      animation: portfolio-loading-progress 800ms ease-in-out infinite alternate;
+      animation-play-state: paused;
+    }
+
+    html[data-portfolio-loading="loading"] .portfolio-loader-mark::before,
+    html[data-portfolio-loading="loading"] .portfolio-loader-track::after {
+      animation-play-state: running;
+    }
+
+    html[data-portfolio-loading="revealing"] #home > div {
+      animation: portfolio-hero-reveal 540ms cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    @keyframes portfolio-border-orbit {
+      to { transform: rotate(1turn); }
+    }
+
+    @keyframes portfolio-loading-progress {
+      from { transform: translateX(0); }
+      to { transform: translateX(108%); }
+    }
+
+    @keyframes portfolio-hero-reveal {
+      from { opacity: .55; transform: translateY(.65rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #portfolio-loader,
+      .portfolio-loader-content { transition: none; }
+      .portfolio-loader-mark::before,
+      .portfolio-loader-track::after,
+      html[data-portfolio-loading="revealing"] #home > div { animation: none; }
+    }
+  </style>
+
+  <link
+    rel="preload"
+    as="image"
+    href="/saad-shaikh-profile.webp"
+    imagesrcset="/saad-shaikh-profile-400.webp 400w, /saad-shaikh-profile.webp 800w"
+    imagesizes="(max-width: 639px) 210px, (max-width: 1023px) 270px, (max-width: 1279px) 320px, 340px"
+    fetchpriority="high"
+  />
 
   <!-- Canonical URL -->
   <link
@@ -123,6 +387,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
   />
 
   <!-- Person Structured Data (Schema.org) -->
@@ -206,6 +472,31 @@
 <body
   class="bg-[#0a0e14] text-slate-100 font-sans antialiased selection:bg-[#FF986B] selection:text-[#0B1018] min-h-screen overflow-x-hidden"
 >
+  <div id="portfolio-loader" role="status">
+    <div class="portfolio-loader-content">
+      <div class="portfolio-loader-mark" aria-hidden="true">
+        <div class="portfolio-loader-monogram"><span></span><span></span></div>
+      </div>
+      <p class="portfolio-loader-name">Saad Shaikh</p>
+      <div class="portfolio-loader-progress">
+        <div class="portfolio-loader-track" aria-hidden="true"></div>
+        <span>Loading portfolio</span>
+      </div>
+    </div>
+  </div>
+  <div id="portfolio-startup-error" role="alert">
+    <p>The portfolio could not load. Please check your connection and try again.</p>
+    <a href="">Try again</a>
+  </div>
+  <noscript>
+    <style>
+      #root button, #contact form { display: none !important; }
+      .portfolio-noscript { padding-top: 5rem; }
+    </style>
+    <div class="portfolio-noscript">
+      <p>Enable JavaScript to use the portfolio's interactive features.</p>
+    </div>
+  </noscript>
   <div id="root"></div>
 
   <script type="module" src="/src/app/main.jsx"></script>

@@ -23,10 +23,12 @@ export default function Contact() {
   const [cooldown, setCooldown] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
   const [submitError, setSubmitError] = useState('');
+  const [formReady, setFormReady] = useState(false);
   const sendingRef = useRef(false);
   const timerRefs = useRef({});
 
   useEffect(() => {
+    setFormReady(true);
     const timers = timerRefs.current;
     return () => Object.values(timers).forEach(clearTimeout);
   }, []);
@@ -102,7 +104,7 @@ export default function Contact() {
     name,
     required: true,
     maxLength: CONTACT_FIELD_LIMITS[name],
-    disabled: isSubmitting,
+    disabled: !formReady || isSubmitting,
     value: formData[name],
     onChange: handleFieldChange,
     'aria-invalid': fieldErrors[name] ? true : undefined,
@@ -325,7 +327,7 @@ export default function Contact() {
                   {/* Submit Button */}
                   <button
                     type="submit"
-                    disabled={isSubmitting || cooldown}
+                    disabled={!formReady || isSubmitting || cooldown}
                     className="w-full py-2.5 sm:py-3 px-5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 disabled:opacity-50 text-[#0B1018] text-xs font-mono font-bold tracking-wider uppercase btn-interactive shadow-md flex items-center justify-center gap-2 group cursor-pointer"
                   >
                     {isSubmitting ? (
