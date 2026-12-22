@@ -72,8 +72,7 @@
     html { background-color: #0b1018; }
 
     #portfolio-startup-error { display: none; }
-    html[data-portfolio-error] #portfolio-startup-error,
-    .portfolio-noscript {
+    html[data-portfolio-error] #portfolio-startup-error {
       display: grid;
       place-content: center;
       justify-items: center;
@@ -93,6 +92,26 @@
       color: #0b1018;
       font-weight: 600;
       text-decoration: none;
+    }
+
+    .portfolio-noscript {
+      padding: 1rem;
+      color: #aab6c6;
+      background: #111823;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+    }
+
+    html[data-portfolio-error]:has(#root[data-prerendered]) #portfolio-startup-error {
+      min-height: auto;
+      position: relative;
+      z-index: 51;
+      padding-top: 5rem;
+    }
+
+    html[data-portfolio-error] #root button,
+    html[data-portfolio-error] #contact form {
+      display: none !important;
     }
 
     #portfolio-loader {
@@ -470,8 +489,12 @@
     <a href="">Try again</a>
   </div>
   <noscript>
+    <style>
+      #root button, #contact form { display: none !important; }
+      .portfolio-noscript { padding-top: 5rem; }
+    </style>
     <div class="portfolio-noscript">
-      <p>Enable JavaScript to view Saad Shaikh's portfolio.</p>
+      <p>Enable JavaScript to use the portfolio's interactive features.</p>
     </div>
   </noscript>
   <div id="root"></div>

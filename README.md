@@ -111,7 +111,7 @@ saad-shaikh-portfolio/
 ├── .env.example                             # Template for required environment variables
 ├── .gitignore                               # Standard Git ignore rules
 ├── index.html                               # HTML5 entry template with SEO, JSON-LD, & font links
-├── netlify.toml                             # Netlify deployment and SPA redirect configuration
+├── netlify.toml                             # Netlify deployment and security headers
 ├── package.json                             # Dependencies, scripts, and package metadata
 ├── package-lock.json                        # Locked dependency graph
 ├── postcss.config.js                        # PostCSS configuration for Tailwind CSS
@@ -268,12 +268,15 @@ This project includes a [netlify.toml](file:///netlify.toml) configured for cont
   command = "npm run build"
   publish = "dist"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
 ```
 Pushing to the designated production branch triggers an automatic build on Netlify. Environment variables (`VITE_EMAILJS_*`) should be configured in **Site configuration > Environment variables**.
+
+The portfolio uses hash navigation. Unrecognized paths return the custom `404.html` instead of rewriting every path to the portfolio.
 
 ### Vercel
 ```bash
@@ -291,6 +294,7 @@ Configure GitHub Actions with standard Vite static output targeting the `dist` d
 
 - **Screenshot optimization:** 760px-wide WebP card previews and 160px-wide thumbnails keep gallery browsing lightweight. Full-resolution lossless WebP screenshots load when expanded.
 - **First-visit startup:** The animated intro is dismissed when React renders and the profile portrait decodes, with a bounded portrait wait and a recovery message if startup fails. Repeat visits in the same session skip the intro.
+- **Static pre-rendering:** The build generates the portfolio's content into `dist/index.html`. React hydrates the HTML in the browser, while content remains readable even when JavaScript is unavailable.
 - **Usable cursor:** Decorative ring only for a fine mouse pointer, with native cursors retained and reduced-motion preferences respected.
 - **Centralized profile:** Profile text and capability data live in `src/data/personal.js`, separate from presentation components.
 

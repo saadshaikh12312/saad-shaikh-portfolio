@@ -223,6 +223,9 @@ export default function ProjectCard({
           </div>
 
           {/* Action Buttons */}
+          {demoHostname.endsWith('.onrender.com') && (
+            <p className="text-[11px] text-slate-400">The live demo may take a moment to start.</p>
+          )}
           <div className="flex items-center gap-2 sm:gap-2.5 pt-2 border-t border-white/[0.06] w-full">
             <a
               href={project.githubUrl}
