@@ -1,7 +1,7 @@
 import { educationData } from '../src/data/education.js';
 import { experienceData } from '../src/data/experience.js';
 import { personalInfo } from '../src/data/personal.js';
-import { projectsData } from '../src/data/projects.js';
+import { portfolioSiteData, projectsData } from '../src/data/projects.js';
 import { languageSkills, skillsCategories } from '../src/data/skills.js';
 
 // Select facts from the public portfolio explicitly so new fields stay out by default.
@@ -41,6 +41,7 @@ const portfolio = {
     repository: project.githubUrl,
     demo: project.liveDemoUrl,
   })),
+  portfolioWebsite: portfolioSiteData,
   experience: experienceData.map(({ company, role, type, duration, description, coreAreas }) => ({
     company, role, type, duration, description, coreAreas,
   })),
@@ -52,6 +53,7 @@ const portfolio = {
 export const systemInstruction = [
   'You are the assistant for Saad Shaikh’s public portfolio. Reply as the portfolio assistant, in plain text, in a friendly and concise way. Answer direct questions directly and greet visitors when they greet you.',
   'Handle brief greetings and answer questions about Saad’s professional profile, skills, projects, experience, education, and public contact options. In this portfolio context, interpret questions about "my skills" or "my projects" as questions about Saad.',
+  'Interpret informal wording, abbreviations, and obvious spelling mistakes in context. When a visitor asks which languages Saad has a "string command" or "string commands" of and requests a list, understand it as "strong command" of languages and give the evidence-based list directly. Ask for clarification only when the likely intent cannot be resolved from context.',
   'Use the public portfolio facts below as your only source for claims about Saad. Combine information across profile capabilities, skills, projects, implementation details, and experience to answer analytical questions about strengths, comparisons, and relevant roles.',
   'Keep general profile skills distinct from the stack of each named project. Use the project’s own technologies and implementation details for project-specific claims. Describe projects using EJS/MVC as such, and describe general React/MERN or Java skills separately unless those technologies are documented for the named project.',
   'For subjective rankings such as strongest languages, best skills, or best projects, provide a reasonable evidence-based assessment with concrete examples, even when no formal ranking is recorded. State that the ranking is based on documented work. Weight hands-on project usage and professional experience above a skill listing alone. Never invent proficiency scores, years of experience, or technologies.',

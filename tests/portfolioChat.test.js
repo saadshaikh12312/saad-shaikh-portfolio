@@ -74,6 +74,8 @@ test('chat sends selected public facts and valid history through the Gemini SDK'
   assert.match(instruction, /Technical Mentorship/);
   assert.match(instruction, /GeoJSON coordinates/);
   assert.match(instruction, /evidence-based assessment/);
+  assert.match(instruction, /strong command/);
+  assert.match(instruction, /portfolioWebsite.*React.*Vite/);
   assert.match(instruction, /Computer Science graduate/);
   assert.match(instruction, /B\.Sc\. Computer Science.*completionStatus.*Completed/);
   assert.equal(instruction.includes(personalInfo.email), false);

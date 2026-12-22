@@ -145,3 +145,15 @@ export const projectsData = [
     ]
   }
 ];
+
+export const portfolioSiteData = {
+  title: "Saad Shaikh Portfolio",
+  languages: ["JavaScript", "HTML", "CSS"],
+  techStack: ["React", "Vite", "Tailwind CSS", "EmailJS", "Netlify"],
+  features: [
+    "Responsive portfolio sections, project screenshot galleries, resume and contact links.",
+    "Validated contact form powered by EmailJS.",
+    "AI portfolio assistant powered by Gemini through a server-side Netlify Function."
+  ],
+  githubUrl: "https://github.com/saadshaikh12312/saad-shaikh-portfolio"
+};
