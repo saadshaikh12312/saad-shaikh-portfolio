@@ -8,6 +8,13 @@ export const projectsData = [
     title: "Wonderlust",
     shortDescription: "A full-stack travel listing platform inspired by Airbnb for discovering, creating, reviewing, and managing accommodation listings.",
     fullDescription: "Developed a full-stack travel listing platform inspired by Airbnb that allows users to explore, create, update, and manage accommodation listings. Implemented secure authentication and authorization with Passport.js, ownership-based access control, listing and review management, search functionality, location autocomplete, and interactive maps using Mapbox. Integrated Cloudinary for image upload and management, MongoDB and Mongoose for data storage and schema design, and Joi for server-side validation. Built using an MVC architecture with a responsive EJS and Bootstrap interface.",
+    languages: ["JavaScript", "HTML", "CSS"],
+    implementationDetails: [
+      "Express routes, controllers, Mongoose models and EJS views form the MVC application; vanilla JavaScript and CSS support the browser interface.",
+      "Mapbox autocomplete and geocoding produce GeoJSON coordinates for listing maps with markers.",
+      "Passport handles user authentication with MongoDB-backed sessions. Listing owners and review authors have separate authorization checks.",
+      "Listing image files are stored in Cloudinary and their metadata is stored in MongoDB. Joi and centralized error handling validate incoming data."
+    ],
     keyCapabilities: [
       "Accommodation listing discovery & category filtering",
       "Listing creation, editing, and deletion with ownership control",
@@ -86,6 +93,13 @@ export const projectsData = [
     title: "BookLoop",
     shortDescription: "A student-focused textbook marketplace for buying, selling, exchanging, and donating academic books.",
     fullDescription: "Developed a full-stack textbook exchange platform that allows students to create and manage book listings, search and filter academic books, and sell, donate, or exchange them. Implemented secure authentication and authorization, book ownership controls, request-based workflows, request notifications, image uploads with Cloudinary, and MongoDB-based data management. Built the application using an MVC architecture with a responsive EJS and Bootstrap interface.",
+    languages: ["JavaScript", "HTML", "CSS"],
+    implementationDetails: [
+      "Browser views use EJS-generated HTML, Bootstrap, custom CSS and JavaScript; Express routes and controllers organize the backend.",
+      "Mongoose models represent users, books, and requests. Requests can be pending, accepted, or rejected by the book owner.",
+      "Passport-based sessions and route permissions protect listings and request actions, with Joi and Mongoose validation.",
+      "The app is hosted on Render, with MongoDB Atlas for application records and Cloudinary for book images."
+    ],
     plannedFeature: "In-app real-time chat planned to replace external messaging after request acceptance.",
     keyCapabilities: [
       "Student-focused academic textbook marketplace",

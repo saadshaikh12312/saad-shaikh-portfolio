@@ -220,8 +220,10 @@ three completed exchanges, in order. Each entry has a `role` of `"user"` or
 `"assistant"` and a `text` string.
 
 The function sends selected public facts from `src/data` to Gemini 3.5 Flash-Lite.
-It asks Gemini to answer from those facts and sends visitors to the Contact section
-for direct contact details. Netlify is configured to allow six requests per minute
+It asks Gemini to combine project implementation details, skills, and experience
+to explain strengths and technology choices using documented evidence. Visitors
+are directed to the Contact section for direct contact details.
+Netlify is configured to allow six requests per minute
 per IP and domain. Google also applies project-level quotas.
 Netlify's edge rate-limit enforcement can take up to ten seconds after a client
 crosses the configured threshold.

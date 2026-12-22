@@ -70,6 +70,10 @@ test('chat sends selected public facts and valid history through the Gemini SDK'
   assert.deepEqual(body.contents.map(({ role }) => role), ['user', 'model', 'user']);
   const instruction = JSON.stringify(body.systemInstruction);
   assert.match(instruction, /Wonderlust.*Mapbox/);
+  assert.match(instruction, /languageEvidence.*JavaScript.*Wonderlust.*BookLoop/);
+  assert.match(instruction, /Technical Mentorship/);
+  assert.match(instruction, /GeoJSON coordinates/);
+  assert.match(instruction, /evidence-based assessment/);
   assert.match(instruction, /Computer Science graduate/);
   assert.match(instruction, /B\.Sc\. Computer Science.*completionStatus.*Completed/);
   assert.equal(instruction.includes(personalInfo.email), false);
