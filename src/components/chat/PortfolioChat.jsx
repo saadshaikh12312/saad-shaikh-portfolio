@@ -60,7 +60,9 @@ export default function PortfolioChat() {
 
   useEffect(() => {
     if (open && transcriptRef.current) {
-      transcriptRef.current.scrollTop = transcriptRef.current.scrollHeight;
+      transcriptRef.current.scrollTop = messages.length || pending
+        ? transcriptRef.current.scrollHeight
+        : 0;
     }
   }, [open, messages, pending, error, loading]);
 
@@ -143,7 +145,7 @@ export default function PortfolioChat() {
   const hasConversation = messages.length > 0 || Boolean(pending);
 
   return (
-    <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-3 z-40 sm:right-6 sm:bottom-6">
+    <div data-open={open} className="portfolio-chat-shell fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(.75rem,env(safe-area-inset-right))] z-40 sm:right-[max(1.5rem,env(safe-area-inset-right))] sm:bottom-6">
       {!open && (
         <button
           ref={launcherRef}
@@ -176,9 +178,9 @@ export default function PortfolioChat() {
               closeChat();
             }
           }}
-          className="flex h-[min(38rem,calc(100dvh-6.25rem))] w-[min(25rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-theme-border bg-theme-bg text-theme-text shadow-2xl shadow-black/50 sm:h-[min(39rem,calc(100dvh-7rem))]"
+          className="portfolio-chat-panel flex h-[min(38rem,calc(100dvh-6.25rem))] w-[min(25rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-theme-border bg-theme-bg text-theme-text shadow-2xl shadow-black/50 sm:h-[min(39rem,calc(100dvh-7rem))]"
         >
-          <div className="flex items-center gap-3 border-b border-theme-border bg-theme-card px-4 py-3.5">
+          <div className="portfolio-chat-header flex items-center gap-3 border-b border-theme-border bg-theme-card px-4 py-3.5">
             <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-theme-primary/40 bg-theme-secondary text-theme-primary">
               <Bot className="h-6 w-6" aria-hidden="true" />
             </div>
@@ -254,7 +256,7 @@ export default function PortfolioChat() {
             )}
           </div>
 
-          <div className="border-t border-theme-border bg-theme-card px-3.5 pb-3 pt-3">
+          <div className="portfolio-chat-composer border-t border-theme-border bg-theme-card px-3.5 pb-3 pt-3">
             <form
               onSubmit={(event) => { event.preventDefault(); sendMessage(draft); }}
               className="flex items-end gap-2 rounded-xl border border-theme-border bg-theme-bg p-2 focus-within:border-theme-primary/70"

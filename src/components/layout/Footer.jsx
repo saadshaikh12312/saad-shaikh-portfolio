@@ -7,7 +7,7 @@ import SocialLinks from '../common/SocialLinks';
 
 export default function Footer() {
   return (
-    <footer className="py-6 sm:py-10 border-t border-theme-border bg-[#070a0f] text-slate-400">
+    <footer className="pt-6 pb-[max(5rem,calc(env(safe-area-inset-bottom)+4.25rem))] sm:pt-10 sm:pb-24 border-t border-theme-border bg-[#070a0f] text-slate-400">
       <Container className="space-y-4 sm:space-y-5">
         
         {/* Top Footer Row */}

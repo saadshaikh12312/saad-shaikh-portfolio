@@ -36,3 +36,20 @@
     animation: chat-launcher-nudge 5s ease-in-out infinite;
   }
 }
+
+/* Give the conversation space to scroll when a phone is held in landscape. */
+@media (max-height: 480px) {
+  .portfolio-chat-shell[data-open="true"] {
+    bottom: max(0.5rem, env(safe-area-inset-bottom));
+    z-index: 60;
+  }
+
+  .portfolio-chat-shell .portfolio-chat-panel {
+    height: calc(100dvh - max(0.5rem, env(safe-area-inset-top)) - max(0.5rem, env(safe-area-inset-bottom)));
+  }
+
+  .portfolio-chat-panel .portfolio-chat-header,
+  .portfolio-chat-panel .portfolio-chat-composer {
+    padding-block: 0.5rem;
+  }
+}

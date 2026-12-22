@@ -14,7 +14,7 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
 
           {/* Left Column: Typographic Hook & Narrative (7 cols) */}
-          <div className="lg:col-span-7 flex flex-col items-start space-y-4 sm:space-y-4.5 md:space-y-5">
+          <div className="lg:col-span-7 min-w-0 flex flex-col items-start gap-4 sm:gap-[18px] md:gap-5">
 
             {/* Location First */}
             <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-mono tracking-wider text-[#AAB6C6]">
