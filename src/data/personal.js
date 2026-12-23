@@ -19,7 +19,7 @@ export const personalInfo = {
   resumeUrl: "/resume/SaadResume_MERN.pdf",
   downloadResumeName: "Saad-Shaikh-Resume.pdf",
   heroGreeting: "Hi, I'm Saad Shaikh.",
-  heroStatement: "I build practical full-stack web applications across both the MERN and Java ecosystems, focusing on dependable backend APIs, responsive web interfaces, and clean, problem-solving code.",
+  heroStatement: "I'm a full-stack developer building web applications with the MERN stack and Java, with a focus on reliable backend APIs, responsive interfaces, and clean, problem-solving code.",
   typingPhrases: [
     "Backend & API Developer",
     "Full-Stack Developer",
