@@ -46,7 +46,7 @@ export default function Footer() {
           </div>
 
           <div className="flex items-center justify-between w-full sm:w-auto gap-4">
-            <span className="text-slate-500 text-[11px]">
+            <span className="text-slate-400 text-[11px]">
               {personalInfo.location}
             </span>
 

@@ -2,6 +2,15 @@ import React, { useEffect, useRef } from 'react';
 import { ExternalLink, CheckCircle2, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 import { GithubIcon } from '../common/Icons';
 
+function responsiveSources(url, widths) {
+  if (!url || import.meta.env.MODE !== 'production') return undefined;
+
+  return widths.map((width, index) => {
+    const source = index === widths.length - 1 ? url : url.replace('.webp', `-${width}.webp`);
+    return `${source} ${width}w`;
+  }).join(', ');
+}
+
 function getDemoHostname(url) {
   try {
     return new URL(url).hostname;
@@ -92,6 +101,10 @@ export default function ProjectCard({
                 <img
                   key={currentImage.url}
                   src={currentImage.previewUrl ?? currentImage.url}
+                  srcSet={responsiveSources(currentImage.previewUrl, [480, 640, 760])}
+                  sizes="auto, (min-width: 1024px) 462px, 90vw"
+                  width="760"
+                  height="428"
                   loading="lazy"
                   decoding="async"
                   alt={`${project.title} - ${currentImage.caption}`}
@@ -141,7 +154,17 @@ export default function ProjectCard({
                 aria-pressed={idx === currentImgIndex}
                 type="button"
               >
-                <img src={img.thumbnailUrl} loading="lazy" decoding="async" alt={img.caption} className="w-full h-full object-cover object-top" />
+                <img
+                  src={img.thumbnailUrl}
+                  srcSet={responsiveSources(img.thumbnailUrl, [80, 160])}
+                  sizes="(min-width: 640px) 62px, 46px"
+                  width="160"
+                  height="90"
+                  loading="lazy"
+                  decoding="async"
+                  alt={img.caption}
+                  className="w-full h-full object-cover object-top"
+                />
               </button>
             ))}
           </div>

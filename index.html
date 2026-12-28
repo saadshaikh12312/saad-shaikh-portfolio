@@ -37,7 +37,8 @@
       function finish() {
         if (root.getAttribute('data-portfolio-loading') !== 'loading') return;
         root.setAttribute('data-portfolio-loading', 'revealing');
-        window.setTimeout(() => root.removeAttribute('data-portfolio-loading'), 600);
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.setTimeout(() => root.removeAttribute('data-portfolio-loading'), reducedMotion ? 0 : 550);
       }
 
       // A failed app startup must still leave a usable retry action.
@@ -52,6 +53,8 @@
         try { sessionStorage.setItem('portfolio-intro-seen', '1'); } catch {}
 
         if (root.getAttribute('data-portfolio-loading') !== 'loading') return;
+        // The prerendered homepage is already visible and can paint while the photo decodes.
+        if (document.querySelector('#root[data-prerendered]')) return finish();
         const portrait = document.querySelector('#home picture img');
         if (!portrait || !portrait.decode) {
           finish();
@@ -130,11 +133,14 @@
       visibility: hidden;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 460ms cubic-bezier(.4, 0, .2, 1), visibility 460ms step-end;
+      transition: opacity 460ms cubic-bezier(.4, 0, .2, 1);
+    }
+
+    html[data-portfolio-loading] #portfolio-loader {
+      visibility: visible;
     }
 
     html[data-portfolio-loading="loading"] #portfolio-loader {
-      visibility: visible;
       opacity: 1;
       pointer-events: auto;
       transition: none;
@@ -470,11 +476,6 @@
   </script>
 
   <!-- Google Analytics (GA4) -->
-  <script
-    async
-    src="https://www.googletagmanager.com/gtag/js?id=G-DYXMCVRESL"
-  ></script>
-
   <script>
     window.dataLayer = window.dataLayer || [];
 
@@ -484,6 +485,21 @@
 
     gtag("js", new Date());
     gtag("config", "G-DYXMCVRESL");
+
+    // Queue the initial page view immediately, but let the first paint finish first.
+    window.addEventListener('load', () => {
+      const loadAnalytics = () => {
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-DYXMCVRESL';
+        document.head.appendChild(script);
+      };
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(loadAnalytics, { timeout: 1500 });
+      } else {
+        window.setTimeout(loadAnalytics, 0);
+      }
+    }, { once: true });
   </script>
 
 </head>
