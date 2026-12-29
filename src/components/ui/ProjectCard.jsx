@@ -249,7 +249,7 @@ export default function ProjectCard({
           {demoHostname.endsWith('.onrender.com') && (
             <p className="text-[11px] text-slate-400">The live demo may take a moment to start.</p>
           )}
-          <div className="flex items-center gap-2 sm:gap-2.5 pt-2 border-t border-white/[0.06] w-full">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 pt-2 border-t border-white/[0.06] w-full">
             <a
               href={project.githubUrl}
               target="_blank"
@@ -269,6 +269,15 @@ export default function ProjectCard({
               <span>Live Demo</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
+
+            {project.caseStudyUrl && (
+            <a
+              href={project.caseStudyUrl}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-mono font-semibold text-terracotta-400 rounded-lg border border-terracotta-500/40 bg-[#080c12] hover:bg-surface-hover btn-interactive text-center"
+            >
+              Read Case Study
+            </a>
+            )}
           </div>
 
         </div>

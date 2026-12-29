@@ -10,4 +10,12 @@
       <image:loc>https://saadshaikh-portfolio.netlify.app/saad-shaikh-profile.webp</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://saadshaikh-portfolio.netlify.app/case-studies/bookloop/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://saadshaikh-portfolio.netlify.app/case-studies/wonderlust/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
 </urlset>
