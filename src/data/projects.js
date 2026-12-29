@@ -2,6 +2,7 @@ export const projectsData = [
 
   {
     id: "bookloop",
+    caseStudyUrl: "/case-studies/bookloop/",
     number: "01",
     badge: "Featured Project",
     category: "Node.js Full-Stack / MVC",
@@ -119,6 +120,7 @@ export const projectsData = [
   },
   {
     id: "wonderlust",
+    caseStudyUrl: "/case-studies/wonderlust/",
     number: "02",
     badge: "Featured Project",
     category: "Node.js Full-Stack / MVC",
